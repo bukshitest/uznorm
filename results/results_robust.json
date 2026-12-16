@@ -1,0 +1,204 @@
+{
+ "QH": {
+  "clean": {
+   "BM25 raw": 48.1,
+   "BM25 + N′": 48.7,
+   "N′ + UzMorphAnalyser": 55.8,
+   "S*": 56.7,
+   "p_S*_vs_N′": 0.0001,
+   "drop_vs_clean": {
+    "BM25 raw": 0.0,
+    "BM25 + N′": 0.0,
+    "N′ + UzMorphAnalyser": 0.0,
+    "S*": 0.0
+   }
+  },
+  "no apostrophes": {
+   "BM25 raw": 47.6,
+   "BM25 + N′": 48.2,
+   "N′ + UzMorphAnalyser": 53.0,
+   "S*": 55.8,
+   "p_S*_vs_N′": 0.0001,
+   "drop_vs_clean": {
+    "BM25 raw": -0.5,
+    "BM25 + N′": -0.5,
+    "N′ + UzMorphAnalyser": -2.7,
+    "S*": -0.9
+   }
+  },
+  "Cyrillic, Uzbek keyboard": {
+   "BM25 raw": 0.8,
+   "BM25 + N′": 44.9,
+   "N′ + UzMorphAnalyser": 50.8,
+   "S*": 55.2,
+   "p_S*_vs_N′": 0.0001,
+   "drop_vs_clean": {
+    "BM25 raw": -47.3,
+    "BM25 + N′": -3.9,
+    "N′ + UzMorphAnalyser": -5.0,
+    "S*": -1.5
+   }
+  },
+  "Cyrillic, Russian keyboard": {
+   "BM25 raw": 0.8,
+   "BM25 + N′": 40.8,
+   "N′ + UzMorphAnalyser": 43.7,
+   "S*": 53.4,
+   "p_S*_vs_N′": 0.0001,
+   "drop_vs_clean": {
+    "BM25 raw": -47.3,
+    "BM25 + N′": -8.0,
+    "N′ + UzMorphAnalyser": -12.1,
+    "S*": -3.3
+   }
+  },
+  "typos, p = 0.1": {
+   "BM25 raw": 44.4,
+   "BM25 + N′": 45.0,
+   "N′ + UzMorphAnalyser": 51.4,
+   "S*": 55.6,
+   "p_S*_vs_N′": 0.0001,
+   "drop_vs_clean": {
+    "BM25 raw": -3.7,
+    "BM25 + N′": -3.7,
+    "N′ + UzMorphAnalyser": -4.4,
+    "S*": -1.1
+   }
+  },
+  "typos, p = 0.2": {
+   "BM25 raw": 41.3,
+   "BM25 + N′": 42.1,
+   "N′ + UzMorphAnalyser": 47.5,
+   "S*": 53.8,
+   "p_S*_vs_N′": 0.0001,
+   "drop_vs_clean": {
+    "BM25 raw": -6.8,
+    "BM25 + N′": -6.6,
+    "N′ + UzMorphAnalyser": -8.2,
+    "S*": -2.9
+   }
+  },
+  "affected_share": {
+   "no apostrophes": 22.0,
+   "Cyrillic, Russian keyboard": 44.9
+  }
+ },
+ "QT": {
+  "clean": {
+   "BM25 raw": 41.9,
+   "BM25 + N′": 42.9,
+   "N′ + UzMorphAnalyser": 42.7,
+   "S*": 44.9,
+   "p_S*_vs_N′": 0.5355,
+   "drop_vs_clean": {
+    "BM25 raw": 0.0,
+    "BM25 + N′": 0.0,
+    "N′ + UzMorphAnalyser": 0.0,
+    "S*": 0.0
+   }
+  },
+  "no apostrophes": {
+   "BM25 raw": 42.4,
+   "BM25 + N′": 42.6,
+   "N′ + UzMorphAnalyser": 40.3,
+   "S*": 44.0,
+   "p_S*_vs_N′": 0.6538,
+   "drop_vs_clean": {
+    "BM25 raw": 0.5,
+    "BM25 + N′": -0.3,
+    "N′ + UzMorphAnalyser": -2.4,
+    "S*": -0.9
+   }
+  },
+  "Cyrillic, Uzbek keyboard": {
+   "BM25 raw": 2.7,
+   "BM25 + N′": 37.2,
+   "N′ + UzMorphAnalyser": 39.4,
+   "S*": 43.6,
+   "p_S*_vs_N′": 0.0498,
+   "drop_vs_clean": {
+    "BM25 raw": -39.2,
+    "BM25 + N′": -5.7,
+    "N′ + UzMorphAnalyser": -3.4,
+    "S*": -1.3
+   }
+  },
+  "Cyrillic, Russian keyboard": {
+   "BM25 raw": 2.7,
+   "BM25 + N′": 33.7,
+   "N′ + UzMorphAnalyser": 33.7,
+   "S*": 41.4,
+   "p_S*_vs_N′": 0.0146,
+   "drop_vs_clean": {
+    "BM25 raw": -39.2,
+    "BM25 + N′": -9.2,
+    "N′ + UzMorphAnalyser": -9.0,
+    "S*": -3.4
+   }
+  },
+  "typos, p = 0.1": {
+   "BM25 raw": 38.3,
+   "BM25 + N′": 39.8,
+   "N′ + UzMorphAnalyser": 42.1,
+   "S*": 44.2,
+   "p_S*_vs_N′": 0.1298,
+   "drop_vs_clean": {
+    "BM25 raw": -3.6,
+    "BM25 + N′": -3.1,
+    "N′ + UzMorphAnalyser": -0.7,
+    "S*": -0.7
+   }
+  },
+  "typos, p = 0.2": {
+   "BM25 raw": 41.0,
+   "BM25 + N′": 41.9,
+   "N′ + UzMorphAnalyser": 42.7,
+   "S*": 45.0,
+   "p_S*_vs_N′": 0.3132,
+   "drop_vs_clean": {
+    "BM25 raw": -0.9,
+    "BM25 + N′": -1.0,
+    "N′ + UzMorphAnalyser": -0.0,
+    "S*": 0.1
+   }
+  },
+  "affected_share": {
+   "no apostrophes": 88.3,
+   "Cyrillic, Russian keyboard": 100.0
+  }
+ },
+ "QH_affected": {
+  "no apostrophes": {
+   "n": 92,
+   "before": {
+    "BM25 raw": 43.1,
+    "BM25 + N′": 43.3,
+    "N′ + UzMorphAnalyser": 56.3,
+    "S*": 53.5
+   },
+   "after": {
+    "BM25 raw": 40.8,
+    "BM25 + N′": 41.1,
+    "N′ + UzMorphAnalyser": 43.8,
+    "S*": 49.6
+   },
+   "p_S*_vs_N′_after": 0.0109
+  },
+  "Cyrillic, Russian keyboard": {
+   "n": 188,
+   "before": {
+    "BM25 raw": 0.5,
+    "BM25 + N′": 42.6,
+    "N′ + UzMorphAnalyser": 51.4,
+    "S*": 53.4
+   },
+   "after": {
+    "BM25 raw": 0.5,
+    "BM25 + N′": 33.4,
+    "N′ + UzMorphAnalyser": 35.6,
+    "S*": 49.2
+   },
+   "p_S*_vs_N′_after": 0.0001
+  }
+ }
+}

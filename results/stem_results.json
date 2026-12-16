@@ -1,0 +1,249 @@
+{
+ "UzMorphAnalyser": {
+  "V": 719,
+  "stems": 503,
+  "LR": 30.0,
+  "idempotent": 90.8,
+  "w_per_s": 3340,
+  "broken": 0,
+  "examples": [
+   [
+    "balogʻatga",
+    "balogʻat"
+   ],
+   [
+    "bogʻlik",
+    "bogʻlik"
+   ],
+   [
+    "boshlangʻich",
+    "boshlangʻich"
+   ],
+   [
+    "boʻladi",
+    "boʻl"
+   ],
+   [
+    "boʻladigan",
+    "boʻl"
+   ],
+   [
+    "boʻlgan",
+    "boʻl"
+   ]
+  ],
+  "not_prefix": 0,
+  "not_prefix_pct": 0.0,
+  "np_ex": []
+ },
+ "UzbekStemmer (ʻ kirish)": {
+  "V": 719,
+  "stems": 474,
+  "LR": 34.1,
+  "idempotent": 92.4,
+  "w_per_s": 2039,
+  "broken": 6,
+  "examples": [
+   [
+    "balogʻatga",
+    "logʻatga"
+   ],
+   [
+    "bogʻlik",
+    "gʻ"
+   ],
+   [
+    "boshlangʻich",
+    "boshlangʻich"
+   ],
+   [
+    "boʻladi",
+    "boʻ"
+   ],
+   [
+    "boʻladigan",
+    "boʻ"
+   ],
+   [
+    "boʻlgan",
+    "ʻlg"
+   ]
+  ],
+  "not_prefix": 28,
+  "not_prefix_pct": 3.9,
+  "np_ex": [
+   [
+    "babbaravar",
+    "bbara"
+   ],
+   [
+    "badiiy",
+    "di"
+   ],
+   [
+    "bahramand",
+    "hra"
+   ],
+   [
+    "balogʻatga",
+    "logʻatga"
+   ],
+   [
+    "barcha",
+    "cha"
+   ],
+   [
+    "barchaga",
+    "cha"
+   ],
+   [
+    "bardoshga",
+    "do"
+   ],
+   [
+    "barkamolligiga",
+    "kamol"
+   ]
+  ]
+ },
+ "UzbekStemmer (' kirish)": {
+  "V": 719,
+  "stems": 474,
+  "LR": 34.1,
+  "idempotent": 92.5,
+  "w_per_s": 2181,
+  "broken": 0,
+  "examples": [
+   [
+    "balogʻatga",
+    "logʻatga"
+   ],
+   [
+    "bogʻlik",
+    "gʻ"
+   ],
+   [
+    "boshlangʻich",
+    "boshlan"
+   ],
+   [
+    "boʻladi",
+    "boʻl"
+   ],
+   [
+    "boʻladigan",
+    "boʻl"
+   ],
+   [
+    "boʻlgan",
+    "boʻl"
+   ]
+  ],
+  "not_prefix": 45,
+  "not_prefix_pct": 6.3,
+  "np_ex": [
+   [
+    "aʼzo",
+    "aʻzo"
+   ],
+   [
+    "aʼzolariga",
+    "aʻzo"
+   ],
+   [
+    "aʼzosi",
+    "aʻzo"
+   ],
+   [
+    "babbaravar",
+    "bbara"
+   ],
+   [
+    "badiiy",
+    "di"
+   ],
+   [
+    "bahramand",
+    "hra"
+   ],
+   [
+    "balogʻatga",
+    "logʻatga"
+   ],
+   [
+    "barcha",
+    "cha"
+   ]
+  ]
+ },
+ "UzMorphAnalyser (' kirish)": {
+  "V": 719,
+  "stems": 503,
+  "LR": 30.0,
+  "idempotent": 91.5,
+  "w_per_s": 3187,
+  "broken": 0,
+  "examples": [
+   [
+    "balogʻatga",
+    "balog‘at"
+   ],
+   [
+    "bogʻlik",
+    "bog‘lik"
+   ],
+   [
+    "boshlangʻich",
+    "boshlang‘ich"
+   ],
+   [
+    "boʻladi",
+    "bo‘l"
+   ],
+   [
+    "boʻladigan",
+    "bo‘l"
+   ],
+   [
+    "boʻlgan",
+    "bo‘l"
+   ]
+  ],
+  "not_prefix": 23,
+  "not_prefix_pct": 3.2,
+  "np_ex": [
+   [
+    "aʼzo",
+    "a’zo"
+   ],
+   [
+    "aʼzolariga",
+    "a’zo"
+   ],
+   [
+    "aʼzosi",
+    "a’zo"
+   ],
+   [
+    "eʼlon",
+    "e’lon"
+   ],
+   [
+    "eʼtiborga",
+    "e’tibor"
+   ],
+   [
+    "eʼtiqod",
+    "e’tiqod"
+   ],
+   [
+    "eʼtiqodi",
+    "e’tiqo"
+   ],
+   [
+    "eʼtiqodlaridan",
+    "e’tiqod"
+   ]
+  ]
+ }
+}

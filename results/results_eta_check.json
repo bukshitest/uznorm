@@ -1,0 +1,13 @@
+{
+ "n": 419,
+ "confusion": {
+  "apos->apos": 8,
+  "clean->clean": 347,
+  "rukb->rukb": 29,
+  "typo->clean": 3,
+  "typo->typo": 32
+ },
+ "changed_queries": 72,
+ "correct_type": 69,
+ "false_positive_on_clean": 0
+}

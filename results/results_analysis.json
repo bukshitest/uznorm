@@ -1,0 +1,503 @@
+{
+ "stats": {
+  "articles": 174,
+  "sections": 1208,
+  "words": 143939,
+  "sec_len_median": 100.0,
+  "sec_len_p10": 35.0,
+  "sec_len_p90": 238.0,
+  "secs_per_article_median": 6.0,
+  "QT_n": 206,
+  "QT_len_median": 35.5,
+  "QH_n": 838,
+  "QH_len_median": 3.0,
+  "mixed_section_scripts": {
+   "L95": 263,
+   "Kir": 434,
+   "L26": 511
+  },
+  "QH_mixed_query_scripts": {
+   "Kir": 266,
+   "L26": 281,
+   "L95": 291
+  }
+ },
+ "by_len_QH_mixed": {
+  "2": {
+   "n": 182,
+   "raw": 25.3,
+   "N′": 44.9,
+   "S*": 53.4
+  },
+  "3": {
+   "n": 121,
+   "raw": 27.9,
+   "N′": 51.0,
+   "S*": 58.2
+  },
+  "4": {
+   "n": 65,
+   "raw": 24.4,
+   "N′": 44.5,
+   "S*": 53.2
+  },
+  "5+": {
+   "n": 51,
+   "raw": 41.7,
+   "N′": 49.8,
+   "S*": 59.4
+  }
+ },
+ "by_len_QT_mixed": {
+  "≤26": {
+   "n": 34,
+   "raw": 19.3,
+   "N′": 32.0,
+   "S*": 42.9
+  },
+  "27–45": {
+   "n": 35,
+   "raw": 34.0,
+   "N′": 55.2,
+   "S*": 49.8
+  },
+  ">45": {
+   "n": 34,
+   "raw": 24.6,
+   "N′": 42.3,
+   "S*": 39.8
+  }
+ },
+ "QH_mixed_same_vs_cross": {
+  "same script": {
+   "n": 140,
+   "raw": 52.7,
+   "N′": 48.4,
+   "S*": 56.2
+  },
+  "different script": {
+   "n": 279,
+   "raw": 15.5,
+   "N′": 46.6,
+   "S*": 55.2
+  }
+ },
+ "fail_n": 68,
+ "fail_same_article_share": 35.3,
+ "fail_examples": [
+  {
+   "q": "Браузердаги ЖаваСcрипт нимани бажара олади?",
+   "q_L95": "Brauzerdagi JavaScript nimani bajara oladi?",
+   "rank": 17,
+   "rel_article": "1-js/01-getting-started/1-intro",
+   "top_heading": "Foydalanish holati 1: CPU-och vazifalarni bo'lish",
+   "top_article": "2-ui/99-ui-misc/03-event-loop",
+   "same_article": false
+  },
+  {
+   "q": "Qo'llanmalar va xususiyatlar",
+   "q_L95": "Qo'llanmalar va xususiyatlar",
+   "rank": 63,
+   "rel_article": "1-js/01-getting-started/2-manuals-specifications",
+   "top_heading": "Davomi bor",
+   "top_article": "1-js/02-first-steps/18-javascript-specials",
+   "same_article": false
+  },
+  {
+   "q": "Google Çrome",
+   "q_L95": "Google Chrome",
+   "rank": 14,
+   "rel_article": "1-js/01-getting-started/4-devtools",
+   "top_heading": "Orbital balandlikdan",
+   "top_article": "8-web-components/1-webcomponents-intro",
+   "same_article": false
+  },
+  {
+   "q": "Замонавий белгилар",
+   "q_L95": "Zamonaviy belgilar",
+   "rank": 16,
+   "rel_article": "1-js/02-first-steps/01-hello-world",
+   "top_heading": "Qat'iy rejim",
+   "top_article": "1-js/02-first-steps/18-javascript-specials",
+   "same_article": false
+  },
+  {
+   "q": "String (satr)",
+   "q_L95": "String (satr)",
+   "rank": 22,
+   "rel_article": "1-js/02-first-steps/05-types",
+   "top_heading": "Substring olish",
+   "top_article": "1-js/05-data-types/03-string",
+   "same_article": false
+  },
+  {
+   "q": "|| (YOKI)",
+   "q_L95": "|| (YOKI)",
+   "rank": 22,
+   "rel_article": "1-js/02-first-steps/11-logical-operators",
+   "top_heading": "Qisqartmalar",
+   "top_article": "9-regular-expressions/09-regexp-quantifiers",
+   "same_article": false
+  },
+  {
+   "q": "&& (VA)",
+   "q_L95": "&& (VA)",
+   "rank": 32,
+   "rel_article": "1-js/02-first-steps/11-logical-operators",
+   "top_heading": "Xulosa",
+   "top_article": "2-ui/1-document/02-dom-nodes",
+   "same_article": false
+  },
+  {
+   "q": "?? ni && yoki || bilan işlatiş",
+   "q_L95": "?? ni && yoki || bilan ishlatish",
+   "rank": 51,
+   "rel_article": "1-js/02-first-steps/12-nullish-coalescing-operator",
+   "top_heading": "Xulosa",
+   "top_article": "2-ui/99-ui-misc/02-selection-range",
+   "same_article": false
+  },
+  {
+   "q": "Turi muhim",
+   "q_L95": "Turi muhim",
+   "rank": 865,
+   "rel_article": "1-js/02-first-steps/14-switch",
+   "top_heading": "Obyektlar va Simbollar",
+   "top_article": "1-js/02-first-steps/05-types",
+   "same_article": false
+  },
+  {
+   "q": "Ko'p qatorli arrow funksiyalar",
+   "q_L95": "Ko'p qatorli arrow funksiyalar",
+   "rank": 62,
+   "rel_article": "1-js/02-first-steps/17-arrow-functions-basics",
+   "top_heading": "Arrow funksiyalar, asoslar",
+   "top_article": "1-js/02-first-steps/17-arrow-functions-basics",
+   "same_article": true
+  },
+  {
+   "q": "Kod tuzilişi",
+   "q_L95": "Kod tuzilishi",
+   "rank": 20,
+   "rel_article": "1-js/02-first-steps/18-javascript-specials",
+   "top_heading": "Dinamik import",
+   "top_article": "1-js/13-modules/03-modules-dynamic-imports",
+   "same_article": false
+  },
+  {
+   "q": "Yo'nalish: funksiyalarni yaratish",
+   "q_L95": "Yo'nalish: funksiyalarni yaratish",
+   "rank": 80,
+   "rel_article": "1-js/03-code-quality/03-comments",
+   "top_heading": "Dekorativlar va ekspeditorlik, call/apply",
+   "top_article": "1-js/06-advanced-functions/09-call-apply-decorators",
+   "same_article": false
+  },
+  {
+   "q": "Ақлли синонимлар",
+   "q_L95": "Aqlli sinonimlar",
+   "rank": 77,
+   "rel_article": "1-js/03-code-quality/04-ninja-code",
+   "top_heading": "Yo'nalish: funksiyalarni yaratish",
+   "top_article": "1-js/03-code-quality/03-comments",
+   "same_article": false
+  },
+  {
+   "q": "Sevgingizni körsating",
+   "q_L95": "Sevgingizni ko'rsating",
+   "rank": 12,
+   "rel_article": "1-js/03-code-quality/04-ninja-code",
+   "top_heading": "Qisqalik aqlning ruhidir",
+   "top_article": "1-js/03-code-quality/04-ninja-code",
+   "same_article": true
+  },
+  {
+   "q": "Nega biz testlarga muhtojmiz?",
+   "q_L95": "Nega biz testlarga muhtojmiz?",
+   "rank": 54,
+   "rel_article": "1-js/03-code-quality/05-testing-mocha",
+   "top_heading": "Bog'langan ro'yxat",
+   "top_article": "1-js/06-advanced-functions/01-recursion",
+   "same_article": false
+  },
+  {
+   "q": "Amaldagi spetsifikatsiya",
+   "q_L95": "Amaldagi spetsifikatsiya",
+   "rank": 28,
+   "rel_article": "1-js/03-code-quality/05-testing-mocha",
+   "top_heading": "Rivojlanish oqimi",
+   "top_article": "1-js/03-code-quality/05-testing-mocha",
+   "same_article": true
+  },
+  {
+   "q": "Дастурни яхшилаш",
+   "q_L95": "Dasturni yaxshilash",
+   "rank": 43,
+   "rel_article": "1-js/03-code-quality/05-testing-mocha",
+   "top_heading": "Rivojlanish oqimi",
+   "top_article": "1-js/03-code-quality/05-testing-mocha",
+   "same_article": true
+  },
+  {
+   "q": "Texnik xususiyatni kengaytirish",
+   "q_L95": "Texnik xususiyatni kengaytirish",
+   "rank": 49,
+   "rel_article": "1-js/03-code-quality/05-testing-mocha",
+   "top_heading": "scrollWidth/Height",
+   "top_article": "2-ui/1-document/09-size-and-scroll",
+   "same_article": false
+  },
+  {
+   "q": "Ikkita havolalar",
+   "q_L95": "Ikkita havolalar",
+   "rank": 23,
+   "rel_article": "1-js/04-object-basics/03-garbage-collection",
+   "top_heading": "O'zaro bog'langan ob'ektlar",
+   "top_article": "1-js/04-object-basics/03-garbage-collection",
+   "same_article": true
+  },
+  {
+   "q": "Усул мисоллари",
+   "q_L95": "Usul misollari",
+   "rank": 146,
+   "rel_article": "1-js/04-object-basics/04-object-methods",
+   "top_heading": "O'zgaruvchilarni nomlash [#variable-naming]",
+   "top_article": "1-js/02-first-steps/04-variables",
+   "same_article": false
+  },
+  {
+   "q": "\"this\" usullarda",
+   "q_L95": "\"this\" usullarda",
+   "rank": 11,
+   "rel_article": "1-js/04-object-basics/04-object-methods",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/04-object-basics/04-object-methods",
+   "same_article": true
+  },
+  {
+   "q": "Içki dastur: havola turi",
+   "q_L95": "Ichki dastur: havola turi",
+   "rank": 56,
+   "rel_article": "1-js/04-object-basics/04-object-methods",
+   "top_heading": "URL sifatida Blob",
+   "top_article": "4-binary/03-blob",
+   "same_article": false
+  },
+  {
+   "q": "Konstruktor funktsiyalari",
+   "q_L95": "Konstruktor funktsiyalari",
+   "rank": 11,
+   "rel_article": "1-js/04-object-basics/06-constructor-new",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/08-prototypes/02-function-prototype",
+   "same_article": false
+  },
+  {
+   "q": "Belgilarga kiriş",
+   "q_L95": "Belgilarga kirish",
+   "rank": 48,
+   "rel_article": "1-js/05-data-types/03-string",
+   "top_heading": "Global belgilar",
+   "top_article": "1-js/04-object-basics/08-symbol",
+   "same_article": false
+  },
+  {
+   "q": "Тсиклда кўриб чиқиш имокниятига эга маълумот турлари",
+   "q_L95": "Tsiklda ko’rib chiqish imokniyatiga ega ma’lumot turlari",
+   "rank": 61,
+   "rel_article": "1-js/05-data-types/06-iterable",
+   "top_heading": "Tsikllar",
+   "top_article": "1-js/02-first-steps/18-javascript-specials",
+   "same_article": false
+  },
+  {
+   "q": "Sana tarkibiy qismlariga kiriş",
+   "q_L95": "Sana tarkibiy qismlariga kirish",
+   "rank": 68,
+   "rel_article": "1-js/05-data-types/11-date",
+   "top_heading": "Ehtiyot bo'ling: \"innerHTML+=\" to'liq qayta yozishni amalga oshiradi",
+   "top_article": "2-ui/1-document/05-basic-dom-node-properties",
+   "same_article": false
+  },
+  {
+   "q": "JSON usullari, toJSON",
+   "q_L95": "JSON usullari, toJSON",
+   "rank": 20,
+   "rel_article": "1-js/05-data-types/12-json",
+   "top_heading": "Maxsus \"toJSON\"",
+   "top_article": "1-js/05-data-types/12-json",
+   "same_article": true
+  },
+  {
+   "q": "Қолдиқ параметрлари ва кенгайтириш оператори",
+   "q_L95": "Qoldiq parametrlari va kengaytirish operatori",
+   "rank": 31,
+   "rel_article": "1-js/06-advanced-functions/02-rest-parameters-spread",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/06-advanced-functions/02-rest-parameters-spread",
+   "same_article": true
+  },
+  {
+   "q": "O'zgaruvchi doirasi, yopilish (closure)",
+   "q_L95": "O'zgaruvchi doirasi, yopilish (closure)",
+   "rank": 46,
+   "rel_article": "1-js/06-advanced-functions/03-closure",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/06-advanced-functions/04-var",
+   "same_article": false
+  },
+  {
+   "q": "Brauzerga körsatişga ruxsat beriş",
+   "q_L95": "Brauzerga ko'rsatishga ruxsat berish",
+   "rank": 37,
+   "rel_article": "1-js/06-advanced-functions/08-settimeout-setinterval",
+   "top_heading": "X-Frame-Options",
+   "top_article": "3-frames-and-windows/06-clickjacking",
+   "same_article": false
+  },
+  {
+   "q": "O'q funktsiyalarni takrorlayamiz",
+   "q_L95": "O'q funktsiyalarni takrorlayamiz",
+   "rank": 92,
+   "rel_article": "1-js/06-advanced-functions/12-arrow-functions",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/06-advanced-functions/02-rest-parameters-spread",
+   "same_article": false
+  },
+  {
+   "q": "Obyektni global miqyosda muhrlaş",
+   "q_L95": "Obyektni global miqyosda muhrlash",
+   "rank": 241,
+   "rel_article": "1-js/07-object-properties/01-property-descriptors",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/99-js-misc/02-eval",
+   "same_article": false
+  },
+  {
+   "q": "фор..ин тсикл",
+   "q_L95": "for..in tsikl",
+   "rank": 12,
+   "rel_article": "1-js/08-prototypes/05-getting-all-properties",
+   "top_heading": "\"for..in\" tsikli [#forin]",
+   "top_article": "1-js/04-object-basics/01-object",
+   "same_article": false
+  },
+  {
+   "q": "Klass: asosiy sintaksis",
+   "q_L95": "Klass: asosiy sintaksis",
+   "rank": 32,
+   "rel_article": "1-js/09-classes/01-class",
+   "top_heading": "Faqat sintaksis shakar emas",
+   "top_article": "1-js/09-classes/01-class",
+   "same_article": true
+  },
+  {
+   "q": "Xatolarni qayta ishlash, \"try..catch\"",
+   "q_L95": "Xatolarni qayta ishlash, \"try..catch\"",
+   "rank": 13,
+   "rel_article": "1-js/10-error-handling/1-try-catch",
+   "top_heading": "Xatolar tarqalishi",
+   "top_article": "1-js/11-async/04-promise-error-handling",
+   "same_article": false
+  },
+  {
+   "q": "Foydalanish \"try..catch\"",
+   "q_L95": "Foydalanish \"try..catch\"",
+   "rank": 16,
+   "rel_article": "1-js/10-error-handling/1-try-catch",
+   "top_heading": "Xatolar tarqalishi",
+   "top_article": "1-js/11-async/04-promise-error-handling",
+   "same_article": false
+  },
+  {
+   "q": "Keyinchalik meros",
+   "q_L95": "Keyinchalik meros",
+   "rank": 38,
+   "rel_article": "1-js/10-error-handling/2-custom-errors",
+   "top_heading": "for..in tsikl",
+   "top_article": "1-js/08-prototypes/05-getting-all-properties",
+   "same_article": false
+  },
+  {
+   "q": "Kirish: callbacklar",
+   "q_L95": "Kirish: callbacklar",
+   "rank": 24,
+   "rel_article": "1-js/11-async/01-callbacks",
+   "top_heading": "Callback funksiyalar",
+   "top_article": "1-js/02-first-steps/16-function-expressions",
+   "same_article": false
+  },
+  {
+   "q": "Callback ichida callback",
+   "q_L95": "Callback ichida callback",
+   "rank": 17,
+   "rel_article": "1-js/11-async/01-callbacks",
+   "top_heading": "Misol: loadScript [#loadscript]",
+   "top_article": "1-js/11-async/02-promise-basics",
+   "same_article": false
+  },
+  {
+   "q": "Xatolar tarqalişi",
+   "q_L95": "Xatolar tarqalishi",
+   "rank": 26,
+   "rel_article": "1-js/11-async/04-promise-error-handling",
+   "top_heading": "Xulosa",
+   "top_article": "1-js/10-error-handling/2-custom-errors",
+   "same_article": false
+  }
+ ],
+ "p_same_script_raw_vs_N′": 0.0002,
+ "p_same_script_raw_vs_S*": 0.227,
+ "fail_categories": {
+  "same article in top 10": 39,
+  "vocabulary gap": 26,
+  "symbols": 3
+ },
+ "fail_cat_examples": {
+  "same article in top 10": [
+   "Brauzerdagi JavaScript nimani bajara oladi?",
+   "Qo'llanmalar va xususiyatlar",
+   "?? ni && yoki || bilan ishlatish",
+   "Ko'p qatorli arrow funksiyalar",
+   "Aqlli sinonimlar",
+   "Sevgingizni ko'rsating",
+   "Nega biz testlarga muhtojmiz?",
+   "Amaldagi spetsifikatsiya"
+  ],
+  "vocabulary gap": [
+   "Google Chrome",
+   "Zamonaviy belgilar",
+   "Turi muhim",
+   "Kod tuzilishi",
+   "Yo'nalish: funksiyalarni yaratish",
+   "Texnik xususiyatni kengaytirish",
+   "Usul misollari",
+   "Ichki dastur: havola turi"
+  ],
+  "symbols": [
+   "String (satr)",
+   "|| (YOKI)",
+   "&& (VA)"
+  ]
+ },
+ "QT_mixed_by_query_script": {
+  "L95": {
+   "n": 37,
+   "raw": 24.0,
+   "N′": 36.1,
+   "p": 0.0355
+  },
+  "Kir": {
+   "n": 30,
+   "raw": 18.9,
+   "N′": 40.4,
+   "p": 0.011
+  },
+  "L26": {
+   "n": 36,
+   "raw": 34.1,
+   "N′": 53.1,
+   "p": 0.0179
+  }
+ }
+}

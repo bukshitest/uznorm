@@ -1,0 +1,70 @@
+{
+ "L95|stem": {
+  "S@1": 36.9,
+  "S@5": 50.5,
+  "S@10": 56.3,
+  "MRR": 43.6,
+  "nDCG@10": 29.1,
+  "R@20": 38.7
+ },
+ "L95|norm": {
+  "S@1": 35.0,
+  "S@5": 54.4,
+  "S@10": 60.2,
+  "MRR": 43.2,
+  "nDCG@10": 28.1,
+  "R@20": 39.1
+ },
+ "L95|raw_hier": {
+  "S@1": 33.0,
+  "S@5": 54.4,
+  "S@10": 62.1,
+  "MRR": 42.2,
+  "nDCG@10": 27.7,
+  "R@20": 38.3
+ },
+ "L95|p stem vs norm MRR": 0.8869113088691131,
+ "mixed|stem": {
+  "S@1": 34.0,
+  "S@5": 47.6,
+  "S@10": 56.3,
+  "MRR": 41.7,
+  "nDCG@10": 28.2,
+  "R@20": 37.6
+ },
+ "mixed|norm": {
+  "S@1": 35.9,
+  "S@5": 55.3,
+  "S@10": 61.2,
+  "MRR": 43.3,
+  "nDCG@10": 27.9,
+  "R@20": 38.8
+ },
+ "mixed|raw_hier": {
+  "S@1": 22.3,
+  "S@5": 31.1,
+  "S@10": 33.0,
+  "MRR": 27.3,
+  "nDCG@10": 17.2,
+  "R@20": 19.7
+ },
+ "mixed|p stem vs norm MRR": 0.573042695730427,
+ "mixed|qscript=L95|n": 37,
+ "mixed|qscript=L95|raw_section MRR": 24.1,
+ "mixed|qscript=L95|uznorm_section MRR": 36.2,
+ "mixed|qscript=Kir|n": 30,
+ "mixed|qscript=Kir|raw_section MRR": 19.0,
+ "mixed|qscript=Kir|uznorm_section MRR": 40.4,
+ "mixed|qscript=L26|n": 36,
+ "mixed|qscript=L26|raw_section MRR": 34.2,
+ "mixed|qscript=L26|uznorm_section MRR": 53.1,
+ "mixed|same_script_share": 32.0,
+ "time": {
+  "norm_tokenize_sections_s": 0.79,
+  "index_build_s": 0.053,
+  "query_ms": 0.4,
+  "tokens": 145531,
+  "vocab": 13765,
+  "vocab_raw_mixed": 19877
+ }
+}
