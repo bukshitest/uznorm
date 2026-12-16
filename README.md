@@ -186,7 +186,7 @@ python tools/belgilash_baholash.py   real_hujjatlar  belgilash.xlsx  [belgilash_
 Natija `real_natijalar.json` fayliga yoziladi. Jadvalda algoritm natijasi koʻrsatilmaydi, belgilash mustaqil boʻladi.
 
 ## Litsenziya
-Dastur MIT litsenziyasi ostida. Tajribalarda ishlatilgan uchinchi tomon maʼlumotlari oʻz litsenziyalariga ega
+Dastur MIT litsenziyasi ostida. `experiments/retrieval/sections*.json` va `queries*.json` fayllari uz.javascript.info oʻzbekcha tarjimasidan (muallif: Ilya Kantor va koʻngilli tarjimonlar, https://javascript.info) olingan va qayta ishlangan matnlardan iborat; ular manba litsenziyasiga (CC BY-NC 4.0 ga asoslangan, faqat notijorat foydalanish, muallifni koʻrsatish shart) boʻysunadi va MIT litsenziyasiga kirmaydi. Tajribalarda ishlatilgan boshqa uchinchi tomon maʼlumotlari ham oʻz litsenziyalariga ega
 va bu repozitoriyga kiritilmagan.
 
 ## 4-maqola: boʻlim darajasida qidiruv (`uzir.py`)
@@ -213,6 +213,8 @@ va bu repozitoriyga kiritilmagan.
 | `finetune2.py` | SNCA: tuzilma (sarlavha–matn), qoʻshni boʻlimlardan qiyin manfiy misollar, oʻzbekcha kiritish xatolari modeli η va buzilgan–toza soʻrov moslik hadi bilan kontrastiv moslashtirish; tekshiruv toʻplami boʻyicha davr tanlash; `--no-hard`, `--no-noise`, `--no-cons` ablatsiyalari, `--ict` va `--plain` taqqoslash usullari, `--seed`, `--mode strict` (test maqolalari oʻqitishda koʻrilmaydi), `--eta` (baholangan η), `--tiny-test` (internetsiz tekshiruv) |
 | `review_lex.py` | taqrizchi talablari: maqola boʻyicha guruhlangan boʻlinish (5 urugʻ), klasterli bootstrap/permutatsiya, stemmer va n-gramm juft taqqoslash, qatʼiy oyna va BM25F bazaviy usullari, kechikish (p50/p95/p99) → `results/results_review.json` |
 | `leakage_audit.py` | sizib chiqish auditi: QH sarlavhalari indeksda, QT mashq matni toʻplamda, takroriy boʻlimlar → `results/results_leakage.json` |
+| `make_figs.py` | 4-maqola rasmlari (600 dpi, klasterli 95% CI) → `results/results_figs.json` |
+| `fail_dev.py` | xato toifalari dev va test soʻrovlarida |
 | `eta_estimate.py` | η parametrlarini haqiqiy soʻrovlar jurnalidan baholash (apostrof, rus klaviaturasi, imlo xatolari ulushi) |
 | `eta_check.py` | baholovchini sunʼiy xatolar kiritilgan QH dev sarlavhalarida tekshirish → `results/results_eta_check.json` (72 ta oʻzgargan soʻrovdan 69 tasi toʻgʻri, 0 ta yolgʻon signal) |
 | `rerank.py` | cross-encoder bilan top-30 ni qayta tartiblash |

@@ -5,7 +5,7 @@
 1) Indeks va baholash jadvalini tayyorlash (pooling):
     python tools/snca_buxdu.py  HUJJATLAR_PAPKASI          # (ixtiyoriy) SNCA ni shu fayllarda belgisiz oʻqitish -> snca_buxdu/
     python tools/qidiruv_baholash.py tayyorla  HUJJATLAR_PAPKASI  Sorovlar_jadvali.xlsx  [--model=snca_buxdu] [--alpha=0.5]
-   Natija: qidiruv_indeks.json (boʻlimlar), qidiruv_runlar.json (har tizimning top-10 natijasi),
+   Natija: qidiruv_indeks.json (boʻlimlar), qidiruv_runlar.json (har tizimning top-100 natijasi; baholashga top-20 yigʻiladi),
            Baholash.xlsx (baholovchilar uchun: har soʻrovga barcha tizimlar topgan boʻlimlar birlashmasi,
            tartibi aralashtirilgan, qaysi tizim topgani koʻrsatilmaydi).
 2) Baholovchilar Baholash.xlsx dagi "Baho" ustunini 0/1/2 bilan toʻldiradi
@@ -26,7 +26,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 W = [9.74, 2.96, 5.59, 2.60, 0.56, 5.35, -9.28, -1.88, -6.89, 2.98, 5.47, -2.45, 0.88]
 MODEL = S.HeadingModel(w=W, b=0.43, tau=0.74)
-DEPTH = 10
+DEPTH = 20   # yigʻish chuqurligi (4-maqola, 4.2-boʻlim)
 DENSE = ("intfloat/multilingual-e5-base", "query: ", "passage: ")
 
 
@@ -150,10 +150,10 @@ def read_judgments(x):
 
 
 def metrics(rank, rel):
-    g = [rel.get(i, 0) for i in rank[:10]]
-    dcg = sum((2 ** x - 1) / np.log2(k + 2) for k, x in enumerate(g))
+    g = [rel.get(i, 0) for i in rank[:10]]                       # foyda = baho (0, 1, 2)
+    dcg = sum(x / np.log2(k + 2) for k, x in enumerate(g))
     ideal = sorted(rel.values(), reverse=True)[:10]
-    idcg = sum((2 ** x - 1) / np.log2(k + 2) for k, x in enumerate(ideal))
+    idcg = sum(x / np.log2(k + 2) for k, x in enumerate(ideal))
     first = next((k for k, i in enumerate(rank) if rel.get(i, 0) >= 1), None)
     nrel = sum(1 for v in rel.values() if v >= 1)
     return {"nDCG@10": dcg / idcg if idcg else 0, "MRR": 1 / (first + 1) if first is not None else 0,
@@ -169,7 +169,7 @@ def perm_test(a, b, n=10000):
 def wkappa(a, b, k=3):
     O = np.zeros((k, k))
     for x, y in zip(a, b): O[x, y] += 1
-    W_ = np.array([[(i - j) ** 2 / (k - 1) ** 2 for j in range(k)] for i in range(k)])
+    W_ = np.array([[abs(i - j) / (k - 1) for j in range(k)] for i in range(k)])   # chiziqli vaznlar
     E = np.outer(O.sum(1), O.sum(0)) / O.sum()
     return float(1 - (W_ * O).sum() / (W_ * E).sum())
 
@@ -182,16 +182,30 @@ def hisobla(x1, x2=None):
         for q in J:
             for i in J[q]:
                 if i in J2.get(q, {}): a.append(J[q][i]); b.append(J2[q][i])
-        out["kappa_vaznli"] = round(wkappa(a, b), 3); out["kappa_juftlar"] = len(a)
-        for q in J:  # yakuniy baho: ikki baholovchining oʻrtachasi, pastga yaxlitlangan
+        out["kappa_chiziqli_vaznli"] = round(wkappa(a, b), 3); out["kappa_juftlar"] = len(a)
+        r = np.random.RandomState(1); a_, b_ = np.array(a), np.array(b); ks = []
+        for _ in range(2000):
+            ix = r.randint(0, len(a_), len(a_)); ks.append(wkappa(a_[ix], b_[ix]))
+        out["kappa_95CI"] = [round(float(np.percentile(ks, 2.5)), 3), round(float(np.percentile(ks, 97.5)), 3)]
+        out["kelishuv_jadvali"] = {f"{x}-{y}": int(sum(1 for p, q_ in zip(a, b) if p == x and q_ == y)) for x in range(3) for y in range(3)}
+        out["asl_baholar"] = {"baholovchi_1": {str(q): J[q] for q in J}, "baholovchi_2": {str(q): J2[q] for q in J2}}
+        out["asl_baholar"] = json.loads(json.dumps(out["asl_baholar"]))
+        for q in J:  # yakuniy baho: oldindan belgilangan qoida — ikki bahodan pastrogʻi
             for i in J[q]:
-                if i in J2.get(q, {}): J[q][i] = (J[q][i] + J2[q][i]) // 2
+                if i in J2.get(q, {}): J[q][i] = min(J[q][i], J2[q][i])
     qids = [q for q in J if any(v >= 1 for v in J[q].values())]
     out["soʻrovlar"] = len(J); out["relevant_boʻlimi_bor_soʻrovlar"] = len(qids)
     per = {}
     for name, r in runs.items():
         per[name] = {m: [metrics(r[q], J[q])[m] for q in qids] for m in ["nDCG@10", "MRR", "P@5", "R@10"]}
         out[name] = {m: round(100 * float(np.mean(v)), 1) for m, v in per[name].items()}
+    out["baholangan_qamrov_top10_%"] = {name: round(100 * float(np.mean([sum(1 for i in r[q][:10] if i in J[q]) / 10 for q in qids])), 1) for name, r in runs.items()}
+    loo = {}
+    for name in runs:   # bitta tizimni yigʻishdan chiqarish: faqat shu tizim topgan boʻlimlar baholanmagan deb sanaladi
+        others = {q: {i for n2, r2 in runs.items() if n2 != name for i in r2[q][:DEPTH]} for q in qids}
+        Jl = {q: {i: v for i, v in J[q].items() if i in others[q]} for q in qids}
+        loo[name] = {m: round(100 * float(np.mean([metrics(runs[name][q], Jl[q])[m] for q in qids])), 1) for m in ["nDCG@10", "MRR"]}
+    out["bittasini_chiqarib_yigʻish"] = loo
     names = list(runs); out["p_qiymatlar (nDCG@10)"] = {}
     for i in range(len(names)):
         for j in range(i + 1, len(names)):

@@ -499,5 +499,21 @@
    "N′": 53.1,
    "p": 0.0179
   }
+ },
+ "fail_categories_dev_test": {
+  "dev": {
+   "n_queries": 419,
+   "failures": 89,
+   "vocabulary gap": 43,
+   "same article in top 10": 39,
+   "symbols": 7
+  },
+  "test": {
+   "n_queries": 419,
+   "failures": 68,
+   "same article in top 10": 39,
+   "vocabulary gap": 26,
+   "symbols": 3
+  }
  }
 }
