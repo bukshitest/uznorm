@@ -47,5 +47,5 @@ def minmax(x):
 def rrf(*score_lists, k=60):
     out = 0
     for s in score_lists:
-        r = np.empty(len(s)); r[np.argsort(-s)] = np.arange(1, len(s) + 1); out = out + 1 / (k + r)
+        r = np.empty(len(s)); r[np.argsort(-s, kind='stable')] = np.arange(1, len(s) + 1); out = out + 1 / (k + r)
     return out

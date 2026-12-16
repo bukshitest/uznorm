@@ -1,26 +1,33 @@
 #!/usr/bin/env bash
+# Neyron tajribalar: GPU bilan taxminan 3 soat (Colab T4), CPU da 15+ soat.
 set -e
 cd "$(dirname "$0")"
-echo "=== 1/7: kutubxonalarni oʻrnatish ==="
+B=intfloat/multilingual-e5-small
+echo "=== 1/6: kutubxonalar ==="
 python -m pip install -r requirements.txt
-echo "=== 2/7: 6 ta embedding modeli (bir necha soat olishi mumkin) ==="
+echo "=== 2/6: muzlatilgan embedding modellari (ikkala boʻlinish) ==="
 python dense_all.py
-echo "=== 3/7: oddiy sarlavha–matn moslashtirish ==="
-python finetune.py --base intfloat/multilingual-e5-small --epochs 2
 ETA=""
 if [ -f sorovlar.txt ]; then
-  echo "=== 4/7: η parametrlarini haqiqiy soʻrovlardan baholash ==="
+  echo "=== 3/6: η parametrlarini haqiqiy soʻrovlardan baholash ==="
   python eta_estimate.py sorovlar.txt --out eta_params.json; ETA="--eta eta_params.json"
 else
-  echo "=== 4/7: sorovlar.txt yoʻq, η taxminiy ehtimollar bilan ishlatiladi ==="
+  echo "=== 3/6: sorovlar.txt yoʻq, η taxminiy ehtimollar bilan ==="
 fi
-echo "=== 5/7: SNCA (toʻliq) ==="
-python finetune2.py --base intfloat/multilingual-e5-small $ETA
-echo "=== 6/7: SNCA ablatsiyalari va ICT ==="
-python finetune2.py --base intfloat/multilingual-e5-small $ETA --no-hard
-python finetune2.py --base intfloat/multilingual-e5-small --no-noise
-python finetune2.py --base intfloat/multilingual-e5-small $ETA --no-cons
-python finetune2.py --base intfloat/multilingual-e5-small --ict
-echo "=== 7/7: qayta tartiblash ==="
+echo "=== 4/6: SNCA, ablatsiyalar va taqqoslash usullari, 3 ta urugʻ (transduktiv) ==="
+for S in 0 1 2; do
+  python finetune2.py --base $B --seed $S --plain
+  python finetune2.py --base $B --seed $S --ict
+  python finetune2.py --base $B --seed $S $ETA
+  python finetune2.py --base $B --seed $S $ETA --no-hard
+  python finetune2.py --base $B --seed $S --no-noise
+  python finetune2.py --base $B --seed $S $ETA --no-cons
+done
+echo "=== 5/6: qatʼiy rejim — test maqolalari oʻqitishda koʻrilmaydi, 3 ta urugʻ ==="
+for S in 0 1 2; do
+  python finetune2.py --base $B --seed $S --mode strict $ETA
+  python finetune2.py --base $B --seed $S --mode strict --plain
+done
+echo "=== 6/6: qayta tartiblash ==="
 python rerank.py --enc intfloat/multilingual-e5-base --ce BAAI/bge-reranker-v2-m3 --k 30
 echo "TAYYOR. results_dense.json faylini ilmiy rahbarga yuboring."

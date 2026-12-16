@@ -210,7 +210,9 @@ va bu repozitoriyga kiritilmagan.
 | `dense_all.py` | 6 ta embedding modeli, gibrid (RRF, CC), asl matn va φ → `results_dense.json` (`--fake` — internetsiz kod tekshiruvi) |
 | `finetune.py` | enkoderni sarlavha–matn juftlarida moslashtirish (QH test boʻlimlari chiqarib tashlanadi) |
 | `../../snca_core.py` | SNCA oʻqitish yadrosi: η va ℒ = ℒ_SNCA + γ·ℒ_cons (D-JS va BuxDU uchun umumiy) |
-| `finetune2.py` | SNCA: tuzilma (sarlavha–matn), qoʻshni boʻlimlardan qiyin manfiy misollar, oʻzbekcha kiritish xatolari modeli η va buzilgan–toza soʻrov moslik hadi bilan kontrastiv moslashtirish; tekshiruv toʻplami boʻyicha davr tanlash; `--no-hard`, `--no-noise`, `--no-cons` ablatsiyalari, `--ict` taqqoslash usuli, `--eta` (baholangan η), `--tiny-test` (internetsiz tekshiruv) |
+| `finetune2.py` | SNCA: tuzilma (sarlavha–matn), qoʻshni boʻlimlardan qiyin manfiy misollar, oʻzbekcha kiritish xatolari modeli η va buzilgan–toza soʻrov moslik hadi bilan kontrastiv moslashtirish; tekshiruv toʻplami boʻyicha davr tanlash; `--no-hard`, `--no-noise`, `--no-cons` ablatsiyalari, `--ict` va `--plain` taqqoslash usullari, `--seed`, `--mode strict` (test maqolalari oʻqitishda koʻrilmaydi), `--eta` (baholangan η), `--tiny-test` (internetsiz tekshiruv) |
+| `review_lex.py` | taqrizchi talablari: maqola boʻyicha guruhlangan boʻlinish (5 urugʻ), klasterli bootstrap/permutatsiya, stemmer va n-gramm juft taqqoslash, qatʼiy oyna va BM25F bazaviy usullari, kechikish (p50/p95/p99) → `results/results_review.json` |
+| `leakage_audit.py` | sizib chiqish auditi: QH sarlavhalari indeksda, QT mashq matni toʻplamda, takroriy boʻlimlar → `results/results_leakage.json` |
 | `eta_estimate.py` | η parametrlarini haqiqiy soʻrovlar jurnalidan baholash (apostrof, rus klaviaturasi, imlo xatolari ulushi) |
 | `eta_check.py` | baholovchini sunʼiy xatolar kiritilgan QH dev sarlavhalarida tekshirish → `results/results_eta_check.json` (72 ta oʻzgargan soʻrovdan 69 tasi toʻgʻri, 0 ta yolgʻon signal) |
 | `rerank.py` | cross-encoder bilan top-30 ni qayta tartiblash |

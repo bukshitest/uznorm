@@ -22,6 +22,14 @@ rng2 = random.Random(11); QH = [{'text': {sc: split(S[i]['v'][sc])[0] for sc in 
 def dev_test(n, seed):
     p = np.random.RandomState(seed).permutation(n); return np.sort(p[:n // 2]), np.sort(p[n // 2:])
 SPL = {'QT': dev_test(len(QT), 7), 'QH': dev_test(len(QH), 8)}
+# Maqola boʻyicha guruhlangan boʻlinish (neyron tajribalar uchun, urugʻ 0): test maqolalari 50%, tekshiruv (val) maqolalari 10%, oʻqitish maqolalari 40%.
+# SPLG[q] = (val maqolalari soʻrovlari, test maqolalari soʻrovlari); oʻqitish maqolalari soʻrovlari baholashda ishlatilmaydi.
+_pa = np.random.RandomState(0).permutation(len(arts)); _nt = len(arts) // 2; _nv = len(arts) // 10
+ART_TEST, ART_VAL, ART_TRAIN = set(_pa[:_nt]), set(_pa[_nt:_nt + _nv]), set(_pa[_nt + _nv:])
+def _gsplit(qs):
+    qa = [sec_art[min(q['rel'])] for q in qs]
+    return np.array([i for i, a in enumerate(qa) if a in ART_VAL]), np.array([i for i, a in enumerate(qa) if a in ART_TEST])
+SPLG = {'QT': _gsplit(QT), 'QH': _gsplit(QH)}
 QS = {'QT': QT, 'QH': QH}
 
 # --- tokenlashlar

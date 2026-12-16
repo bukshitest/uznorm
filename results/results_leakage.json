@@ -1,0 +1,22 @@
+{
+ "QH_L95": {
+  "queries": 838,
+  "heading_phrase_in_own_text": 145,
+  "heading_phrase_in_sibling_text": 113,
+  "heading_as_separate_line_in_own_text": 0
+ },
+ "QH_mixed": {
+  "queries": 838,
+  "heading_phrase_in_own_text": 144,
+  "heading_phrase_in_sibling_text": 112,
+  "heading_as_separate_line_in_own_text": 0
+ },
+ "QT": {
+  "queries": 206,
+  "query_fully_contained_in_a_section": 0,
+  "mean_share_of_8gram_shingles_found": 0.0,
+  "queries_with_any_8gram_found": 0,
+  "queries_with_over_50pct_8grams_found": 0
+ },
+ "duplicate_section_bodies": 0
+}

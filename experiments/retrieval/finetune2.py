@@ -20,11 +20,15 @@ Rejimlar va ablatsiyalar:
     python finetune2.py --no-noise          # η siz (L_cons ham oʻchadi)
     python finetune2.py --no-cons           # L_cons siz
     python finetune2.py --ict               # taqqoslash usuli: Inverse Cloze Task (tasodifiy gap → qolgan matn)
+    python finetune2.py --plain             # taqqoslash usuli: oddiy sarlavha–matn (qiyin manfiysiz, η siz), xuddi shu byudjet
+    python finetune2.py --mode strict       # test maqolalari oʻqitishda umuman koʻrilmaydi, baholash maqola boʻyicha guruhlangan boʻlinishda
+    python finetune2.py --seed 1            # boshqa urugʻ (natijalar 3 ta urugʻ boʻyicha oʻrtacha ± sd beriladi)
     python finetune2.py --tiny-test         # internetsiz, kichik tasodifiy model bilan kodni tekshirish
 """
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 import os, re, json, random, argparse, math, collections, numpy as np
 from ir_exp3 import *
+from ir_exp3 import ART_TRAIN, ART_VAL, ART_TEST, SPLG
 from dense_all import canon, MODELS, run_model, STEncoder, eval_noise
 import dense_all
 
@@ -37,7 +41,13 @@ def eta(v, sc, r, P):
 def sentences(t):
     return [x.strip() for x in re.split(r'(?<=[.!?])\s+', t) if len(x.split()) >= 4]
 
-def split_sections(seed=0, val_frac=0.1):
+def split_sections(mode='transductive', seed=0, val_frac=0.1):
+    """transductive: QH test boʻlimlaridan boshqa barcha boʻlimlar (test maqolalarining qoʻshni boʻlimlari ham) oʻqitishda; 10% tekshiruv.
+    strict: faqat oʻqitish maqolalari (ART_TRAIN) boʻlimlari oʻqitishda, tekshiruv — ART_VAL maqolalari boʻlimlari;
+    test maqolalari (ART_TEST) hech qanday koʻrinishda ishlatilmaydi. Baholash SPLG boʻyicha."""
+    if mode == 'strict':
+        tr = {i for i in range(len(S)) if sec_art[i] in ART_TRAIN}; val = {i for i in range(len(S)) if sec_art[i] in ART_VAL}
+        test = {i for i in range(len(S)) if sec_art[i] in ART_TEST}; return tr, val, test
     test = {list(QH[i]['rel'])[0] for i in SPL['QH'][1]}
     rest = [i for i in range(len(S)) if i not in test]
     r = random.Random(seed); r.shuffle(rest)
@@ -80,8 +90,8 @@ def val_mrr(enc_fn, val):
         rank = int((D @ qv > (D[i] @ qv)).sum()); rr.append(1 / (rank + 1) if rank < 10 else 0.0)
     return 100 * float(np.mean(rr))
 
-def train(m, ex, qp, dp, epochs, gamma, use_cons, val, tag):
-    return core_train(m, ex, qp, dp, epochs, gamma, use_cons, lambda enc_fn: val_mrr(enc_fn, val), tag)
+def train(m, ex, qp, dp, epochs, gamma, use_cons, val, tag, seed=0):
+    return core_train(m, ex, qp, dp, epochs, gamma, use_cons, lambda enc_fn: val_mrr(enc_fn, val), tag, seed=seed)
 
 def tiny_model():
     """Internetsiz test: korpusdan WordPiece lugʻat va 2 qatlamli tasodifiy BERT."""
@@ -98,16 +108,20 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default='intfloat/multilingual-e5-small'); ap.add_argument('--epochs', type=int, default=3)
     ap.add_argument('--gamma', type=float, default=0.5); ap.add_argument('--eta', help='eta_estimate.py natijasi (JSON)')
-    for f in ['no-hard', 'no-noise', 'no-cons', 'ict', 'tiny-test']: ap.add_argument('--' + f, action='store_true')
+    ap.add_argument('--seed', type=int, default=0); ap.add_argument('--mode', choices=['transductive', 'strict'], default='transductive')
+    for f in ['no-hard', 'no-noise', 'no-cons', 'ict', 'plain', 'tiny-test']: ap.add_argument('--' + f, action='store_true')
     a = ap.parse_args()
+    if a.plain: a.no_hard = a.no_noise = True
     P = dict(ETA_DEFAULT); eta_src = 'assumed'
     if a.eta: P.update(json.load(open(a.eta))['params']); eta_src = a.eta
-    tr, val, test = split_sections()
+    tr, val, test = split_sections(a.mode)
     noise = not a.no_noise and not a.ict; cons = noise and not a.no_cons
-    ex, kinds = build_examples(tr, hard=not a.no_hard and not a.ict, noise=noise, ict=a.ict, P=P)
+    ex, kinds = build_examples(tr, hard=not a.no_hard and not a.ict, noise=noise, ict=a.ict, P=P, seed=a.seed)
     print(f'oʻqitish boʻlimlari {len(tr)}, tekshiruv {len(val)}, test {len(test)} | misollar {len(ex)}, qiyin manfiy bilan {sum(e["neg"] is not None for e in ex)} | η turlari {kinds}')
-    if a.ict: tag = f"ict_{a.base.split('/')[-1]}"
+    if a.plain: tag = f"ft_{a.base.split('/')[-1]}"
+    elif a.ict: tag = f"ict_{a.base.split('/')[-1]}"
     else: tag = f"snca_{a.base.split('/')[-1]}" + ('-nohard' if a.no_hard else '') + ('-nonoise' if a.no_noise else '') + ('-nocons' if a.no_cons and not a.no_noise else '')
+    tag += ('-strict' if a.mode == 'strict' else '') + (f'-s{a.seed}' if a.seed else '')
     if a.tiny_test:
         tag = 'TINY-' + tag; OUTF = 'results_dense_FAKE.json'; m = tiny_model(); qp, dp = '', ''; ex = ex[:256]; a.epochs = 1
     else:
@@ -116,11 +130,11 @@ if __name__ == '__main__':
         m = SentenceTransformer(a.base); m.max_seq_length = 256
     dense_all.OUTF = OUTF
     R = json.load(open(OUTF)) if os.path.exists(OUTF) else {}
-    hist, best = train(m, ex, qp, dp, a.epochs, a.gamma, cons, val, tag)
+    hist, best = train(m, ex, qp, dp, a.epochs, a.gamma, cons, val, tag, seed=a.seed)
     R.setdefault('_finetune_info', {})[tag] = {'base': a.base, 'examples': len(ex), 'train_sections': len(tr), 'val_sections': len(val),
         'hard_negatives': not a.no_hard and not a.ict, 'noise': noise, 'consistency': cons, 'gamma': a.gamma if cons else 0, 'ict': a.ict,
         'eta': P if noise else None, 'eta_source': eta_src if noise else None, 'eta_kinds': kinds, 'tau': 0.05, 'batch': 32, 'lr': 2e-5,
-        'epochs_max': a.epochs, 'best_epoch': best[1], 'history': hist}
+        'epochs_max': a.epochs, 'best_epoch': best[1], 'history': hist, 'seed': a.seed, 'mode': a.mode}
     if a.tiny_test:
         class E:
             def __init__(s, m): s.m = m
@@ -128,5 +142,5 @@ if __name__ == '__main__':
         enc = E(m)
     else:
         enc = STEncoder(a.base, tag)
-    run_model(enc, tag, R); eval_noise(enc, tag, R)
+    run_model(enc, tag, R, splits=('grouped',) if a.mode == 'strict' else ('random', 'grouped')); eval_noise(enc, tag, R, split='grouped' if a.mode == 'strict' else 'random')
     json.dump(R, open(OUTF, 'w'), indent=1, ensure_ascii=False); print('saqlandi:', OUTF, tag)

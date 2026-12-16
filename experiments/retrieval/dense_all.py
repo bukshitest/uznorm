@@ -8,6 +8,7 @@ Natija: results_dense.json. Vektorlar emb/ papkasida keshlanadi."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 import os, json, time, argparse, numpy as np
 from ir_exp3 import *
+from ir_exp3 import SPLG
 import uznorm
 
 MODELS = {'intfloat/multilingual-e5-small': ('query: ', 'passage: '), 'intfloat/multilingual-e5-base': ('query: ', 'passage: '),
@@ -20,10 +21,21 @@ def canon(t):
     return uznorm.TOKEN.sub(lambda m: next(conv), u)
 
 class STEncoder:
-    def __init__(self, name, path=None):
+    def __init__(self, name, path=None, max_len=512):
+        """Barcha enkoderlar bir xil token byudjeti bilan (max_len = 512, model limiti kichik boʻlsa — oʻsha) ishlatiladi."""
         from sentence_transformers import SentenceTransformer
-        self.m = SentenceTransformer(path or name); self.m.max_seq_length = min(512, self.m.max_seq_length or 512)
+        self.m = SentenceTransformer(path or name); self.native = self.m.max_seq_length; self.m.max_seq_length = min(max_len, self.m.max_seq_length or max_len)
         self.qp, self.dp = MODELS.get(name, ('query: ', 'passage: ') if 'e5' in name else ('', ''))
+    def config(self):
+        import torch, sentence_transformers as st
+        mods = [type(x).__name__ for x in self.m]; pool = [x.get_config_dict() for x in self.m if type(x).__name__ == 'Pooling']
+        return {'max_seq_length_used': self.m.max_seq_length, 'native_max_seq_length': self.native, 'query_prefix': self.qp, 'passage_prefix': self.dp,
+                'modules': mods, 'pooling': pool[0] if pool else None, 'normalize': True, 'device': str(self.m.device),
+                'dtype': str(next(self.m.parameters()).dtype), 'torch': torch.__version__, 'sentence_transformers': st.__version__}
+    def truncated_share(self, texts, query=False):
+        tk = self.m.tokenizer; p = self.qp if query else self.dp
+        L = [len(tk(p + t, add_special_tokens=True)['input_ids']) for t in texts]
+        return round(100 * sum(x > self.m.max_seq_length for x in L) / len(L), 1)
     def enc(self, texts, query):
         p = self.qp if query else self.dp
         return self.m.encode([p + t for t in texts], batch_size=16 if not query else 64, normalize_embeddings=True, show_progress_bar=not query)
@@ -49,14 +61,20 @@ def embed(enc, tag, qset, mixed, use_canon):
     D = enc.enc(d, False); Qv = enc.enc(q, True); t = time.time() - t0
     np.savez(f, D=D, Qv=Qv, t=t); return D, Qv, t
 
-def run_model(enc, tag, R):
+def run_model(enc, tag, R, splits=('random', 'grouped')):
+    """random: asosiy soʻrov boʻlinishi (dev/test); grouped: maqola boʻyicha guruhlangan (val/test maqolalari, kalitlar 'G|' bilan).
+    CC vazni α har doim shu boʻlinishning dev/val qismida tanlanadi."""
     R[tag] = R.get(tag, {})
+    for sp in splits:
+        _run_split(enc, tag, R, sp)
+
+def _run_split(enc, tag, R, sp):
     for qset in ['QT', 'QH']:
-        DEV, TEST = SPL[qset]
+        DEV, TEST = (SPL if sp == 'random' else SPLG)[qset]
         for mixed in [False, True]:
             lexS = lex(qset, mixed, 'N′+char3-5', 0.7)
             for use_canon in ([False, True] if mixed else [False]):
-                key = f"{qset}|{'mixed' if mixed else 'L95'}|{'canon' if use_canon else 'orig'}"
+                key = ('' if sp == 'random' else 'G|') + f"{qset}|{'mixed' if mixed else 'L95'}|{'canon' if use_canon else 'orig'}"
                 D, Qv, t = embed(enc, tag, qset, mixed, use_canon)
                 den = [D @ q for q in Qv]; rd = evaluate(den, qset)
                 rr = evaluate([rrf(a, b) for a, b in zip(lexS, den)], qset)
@@ -71,7 +89,7 @@ def run_model(enc, tag, R):
                                'p_rrf_vs_S*': round(perm(rr['MRR'][TEST], rl['MRR'][TEST]), 4),
                                'p_cc_vs_S*': round(perm(rc['MRR'][TEST], rl['MRR'][TEST]), 4),
                                'p_cc_vs_dense': round(perm(rc['MRR'][TEST], rd['MRR'][TEST]), 4),
-                               'encode_s': round(t, 1), 'n_sections': len(D)}
+                               'encode_s': round(t, 1), 'n_sections': len(D), 'n_test': int(len(TEST)), 'n_dev': int(len(DEV))}
                 print(tag, key, 'dense', R[tag][key]['dense']['MRR'], 'RRF', R[tag][key]['hybrid_rrf']['MRR'], 'CC', R[tag][key]['hybrid_cc']['MRR'], flush=True)
                 json.dump(R, open(OUTF, 'w'), indent=1, ensure_ascii=False)
 
@@ -88,9 +106,9 @@ def typos(t, p, r):
         out.append(w)
     return ' '.join(out)
 
-def eval_noise(enc, tag, R):
-    """Kiritish xatolarida QH test (toʻplam lotin-1995, φ)."""
-    TEST = SPL['QH'][1]; D, _, _ = embed(enc, tag, 'QH', False, True)
+def eval_noise(enc, tag, R, split='random'):
+    """Kiritish xatolarida QH test (toʻplam lotin-1995, φ). split='grouped' — maqola boʻyicha guruhlangan test."""
+    TEST = (SPL if split == 'random' else SPLG)['QH'][1]; D, _, _ = embed(enc, tag, 'QH', False, True)
     conds = {'clean': lambda i: QH[i]['text']['L95'], 'no apostrophes': lambda i: APO.sub('', QH[i]['text']['L95']),
              'Cyrillic, Uzbek keyboard': lambda i: QH[i]['text']['Kir'],
              'Cyrillic, Russian keyboard': lambda i: QH[i]['text']['Kir'].translate(RUKB),
@@ -100,7 +118,7 @@ def eval_noise(enc, tag, R):
         Qv = enc.enc([canon(fn(i)) for i in TEST], True); m = []
         for qv, i in zip(Qv, TEST): m.append(metrics(np.argsort(-(D @ qv), kind='stable'), QH[i]['rel'])['MRR'])
         out[c] = round(100 * float(np.mean(m)), 1)
-    R.setdefault('_noise', {})[tag] = out; print(tag, 'noise', out, flush=True)
+    R.setdefault('_noise' if split == 'random' else '_noise_G', {})[tag] = out; print(tag, 'noise', out, flush=True)
 
 
 if __name__ == '__main__':
@@ -111,4 +129,5 @@ if __name__ == '__main__':
     else:
         for name in (a.models or list(MODELS)):
             enc = STEncoder(name); run_model(enc, name, R)
-            if 'e5' in name: eval_noise(enc, name, R); json.dump(R, open(OUTF, 'w'), indent=1, ensure_ascii=False)
+            R.setdefault('_config', {})[name] = {**enc.config(), 'truncated_sections_pct': enc.truncated_share([canon(x) for x in section_texts('QH', False)])}
+            if 'e5' in name: eval_noise(enc, name, R); eval_noise(enc, name, R, 'grouped'); json.dump(R, open(OUTF, 'w'), indent=1, ensure_ascii=False)

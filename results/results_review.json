@@ -1,0 +1,663 @@
+{
+ "A_grouped_split": {
+  "QT|L95": {
+   "MRR_mean_sd": {
+    "raw section": [
+     39.6,
+     5.1
+    ],
+    "N′ file": [
+     34.2,
+     6.0
+    ],
+    "N′ section": [
+     40.1,
+     4.9
+    ],
+    "stem": [
+     40.7,
+     3.4
+    ],
+    "char3-5": [
+     41.9,
+     4.6
+    ],
+    "S* (λ dev)": [
+     42.1,
+     4.6
+    ]
+   },
+   "cluster_perm_p_by_seed": {
+    "N′ section vs raw": [
+     0.7677,
+     0.2313,
+     0.3424,
+     0.6373,
+     0.6496
+    ],
+    "N′ section vs N′ file": [
+     0.0167,
+     0.075,
+     0.2715,
+     0.0471,
+     0.0124
+    ],
+    "S* vs N′ section": [
+     0.7995,
+     0.4269,
+     0.4959,
+     0.1239,
+     0.3527
+    ],
+    "char3-5 vs stem": [
+     0.2152,
+     0.7141,
+     0.1698,
+     0.6966,
+     0.0733
+    ]
+   },
+   "lambda_by_seed": [
+    0.8,
+    1.0,
+    1.0,
+    0.7,
+    0.8
+   ],
+   "n_test_by_seed": [
+    104,
+    97,
+    130,
+    100,
+    97
+   ]
+  },
+  "QT|mixed": {
+   "MRR_mean_sd": {
+    "raw section": [
+     22.4,
+     3.2
+    ],
+    "N′ file": [
+     31.7,
+     6.3
+    ],
+    "N′ section": [
+     40.1,
+     4.6
+    ],
+    "stem": [
+     39.6,
+     3.3
+    ],
+    "char3-5": [
+     41.1,
+     4.2
+    ],
+    "S* (λ dev)": [
+     41.0,
+     4.4
+    ]
+   },
+   "cluster_perm_p_by_seed": {
+    "N′ section vs raw": [
+     0.0035,
+     0.0005,
+     0.0001,
+     0.0018,
+     0.0001
+    ],
+    "N′ section vs N′ file": [
+     0.0005,
+     0.0256,
+     0.0684,
+     0.0002,
+     0.0292
+    ],
+    "S* vs N′ section": [
+     0.6055,
+     0.7068,
+     0.7772,
+     0.2329,
+     0.9036
+    ],
+    "char3-5 vs stem": [
+     0.23,
+     0.4984,
+     0.2313,
+     0.1084,
+     0.2365
+    ]
+   },
+   "lambda_by_seed": [
+    0.8,
+    1.0,
+    0.9,
+    0.7,
+    0.8
+   ],
+   "n_test_by_seed": [
+    104,
+    97,
+    130,
+    100,
+    97
+   ]
+  },
+  "QH|L95": {
+   "MRR_mean_sd": {
+    "raw section": [
+     46.3,
+     0.9
+    ],
+    "N′ file": [
+     27.4,
+     0.8
+    ],
+    "N′ section": [
+     46.6,
+     1.0
+    ],
+    "stem": [
+     51.6,
+     1.5
+    ],
+    "char3-5": [
+     53.8,
+     1.3
+    ],
+    "S* (λ dev)": [
+     53.8,
+     1.3
+    ]
+   },
+   "cluster_perm_p_by_seed": {
+    "N′ section vs raw": [
+     0.663,
+     0.6668,
+     0.2345,
+     0.2482,
+     0.5077
+    ],
+    "N′ section vs N′ file": [
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "S* vs N′ section": [
+     0.0001,
+     0.0001,
+     0.0005,
+     0.0001,
+     0.0002
+    ],
+    "char3-5 vs stem": [
+     0.0024,
+     0.0294,
+     0.5116,
+     0.0461,
+     0.0379
+    ]
+   },
+   "lambda_by_seed": [
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    0.5
+   ],
+   "n_test_by_seed": [
+    403,
+    394,
+    389,
+    416,
+    425
+   ]
+  },
+  "QH|mixed": {
+   "MRR_mean_sd": {
+    "raw section": [
+     27.7,
+     2.1
+    ],
+    "N′ file": [
+     26.4,
+     0.8
+    ],
+    "N′ section": [
+     44.8,
+     0.6
+    ],
+    "stem": [
+     49.3,
+     1.1
+    ],
+    "char3-5": [
+     52.3,
+     1.4
+    ],
+    "S* (λ dev)": [
+     52.5,
+     1.4
+    ]
+   },
+   "cluster_perm_p_by_seed": {
+    "N′ section vs raw": [
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "N′ section vs N′ file": [
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "S* vs N′ section": [
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "char3-5 vs stem": [
+     0.0016,
+     0.0144,
+     0.8183,
+     0.0014,
+     0.0066
+    ]
+   },
+   "lambda_by_seed": [
+    0.5,
+    0.5,
+    0.7,
+    1.0,
+    0.5
+   ],
+   "n_test_by_seed": [
+    403,
+    394,
+    389,
+    416,
+    425
+   ]
+  }
+ },
+ "B_cluster_stats_main_split": {
+  "QT|L95": {
+   "N′ section − raw section": {
+    "delta": 1.0,
+    "cluster_CI": [
+     -1.8,
+     4.0
+    ],
+    "query_perm_p": 0.5267,
+    "cluster_perm_p": 0.5344,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "N′ section − N′ file": {
+    "delta": 7.1,
+    "cluster_CI": [
+     1.5,
+     13.4
+    ],
+    "query_perm_p": 0.0117,
+    "cluster_perm_p": 0.0253,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "N′+hier − N′ section": {
+    "delta": 0.3,
+    "cluster_CI": [
+     -2.1,
+     3.0
+    ],
+    "query_perm_p": 0.8247,
+    "cluster_perm_p": 0.8103,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "S* − N′ section": {
+    "delta": 2.0,
+    "cluster_CI": [
+     -4.9,
+     8.4
+    ],
+    "query_perm_p": 0.5355,
+    "cluster_perm_p": 0.5781,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "char3-5 − stem": {
+    "delta": 1.9,
+    "cluster_CI": [
+     -3.3,
+     7.4
+    ],
+    "query_perm_p": 0.441,
+    "cluster_perm_p": 0.5137,
+    "n_queries": 103,
+    "n_articles": 62
+   }
+  },
+  "QT|mixed": {
+   "N′ section − raw section": {
+    "delta": 17.3,
+    "cluster_CI": [
+     8.5,
+     27.1
+    ],
+    "query_perm_p": 0.0002,
+    "cluster_perm_p": 0.0004,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "N′ section − N′ file": {
+    "delta": 11.0,
+    "cluster_CI": [
+     5.5,
+     17.8
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0003,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "N′+hier − N′ section": {
+    "delta": -0.0,
+    "cluster_CI": [
+     -2.4,
+     2.4
+    ],
+    "query_perm_p": 0.9838,
+    "cluster_perm_p": 0.9808,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "S* − N′ section": {
+    "delta": 0.9,
+    "cluster_CI": [
+     -5.1,
+     7.1
+    ],
+    "query_perm_p": 0.7579,
+    "cluster_perm_p": 0.7711,
+    "n_queries": 103,
+    "n_articles": 62
+   },
+   "char3-5 − stem": {
+    "delta": 2.5,
+    "cluster_CI": [
+     -2.9,
+     7.7
+    ],
+    "query_perm_p": 0.3195,
+    "cluster_perm_p": 0.3653,
+    "n_queries": 103,
+    "n_articles": 62
+   }
+  },
+  "QH|L95": {
+   "N′ section − raw section": {
+    "delta": 0.6,
+    "cluster_CI": [
+     0.1,
+     1.2
+    ],
+    "query_perm_p": 0.0206,
+    "cluster_perm_p": 0.0216,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "N′ section − N′ file": {
+    "delta": 20.1,
+    "cluster_CI": [
+     15.2,
+     24.7
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "N′+hier − N′ section": {
+    "delta": 2.0,
+    "cluster_CI": [
+     1.3,
+     2.8
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "S* − N′ section": {
+    "delta": 8.0,
+    "cluster_CI": [
+     5.2,
+     10.8
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "char3-5 − stem": {
+    "delta": 0.7,
+    "cluster_CI": [
+     -2.0,
+     3.2
+    ],
+    "query_perm_p": 0.597,
+    "cluster_perm_p": 0.6091,
+    "n_queries": 419,
+    "n_articles": 159
+   }
+  },
+  "QH|mixed": {
+   "N′ section − raw section": {
+    "delta": 19.3,
+    "cluster_CI": [
+     15.7,
+     23.2
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "N′ section − N′ file": {
+    "delta": 19.7,
+    "cluster_CI": [
+     15.0,
+     24.1
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "N′+hier − N′ section": {
+    "delta": 1.9,
+    "cluster_CI": [
+     1.2,
+     2.7
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "S* − N′ section": {
+    "delta": 8.3,
+    "cluster_CI": [
+     5.3,
+     11.3
+    ],
+    "query_perm_p": 0.0001,
+    "cluster_perm_p": 0.0001,
+    "n_queries": 419,
+    "n_articles": 159
+   },
+   "char3-5 − stem": {
+    "delta": 1.9,
+    "cluster_CI": [
+     -0.8,
+     4.5
+    ],
+    "query_perm_p": 0.1518,
+    "cluster_perm_p": 0.1603,
+    "n_queries": 419,
+    "n_articles": 159
+   }
+  }
+ },
+ "D_window_bm25f": {
+  "QT|L95": {
+   "window 100 (N′)": {
+    "MRR": 40.6,
+    "p_vs_S*": 0.2185
+   },
+   "window 100 (N′+char3-5)": {
+    "MRR": 32.5,
+    "p_vs_S*": 0.0001
+   },
+   "window 200 (N′)": {
+    "MRR": 37.2,
+    "p_vs_S*": 0.0163
+   },
+   "window 200 (N′+char3-5)": {
+    "MRR": 35.6,
+    "p_vs_S*": 0.0001
+   },
+   "BM25F (N′), w_file=0.2": {
+    "MRR": 40.6,
+    "p_vs_S*": 0.1243,
+    "p_vs_hier_same_tok": 0.1068
+   },
+   "BM25F (N′+char3-5), w_file=0.05": {
+    "MRR": 44.5,
+    "p_vs_S*": 0.7243,
+    "p_vs_hier_same_tok": 0.7243
+   },
+   "S* (reference)": {
+    "MRR": 44.9
+   }
+  },
+  "QT|mixed": {
+   "window 100 (N′)": {
+    "MRR": 38.9,
+    "p_vs_S*": 0.1061
+   },
+   "window 100 (N′+char3-5)": {
+    "MRR": 30.8,
+    "p_vs_S*": 0.0001
+   },
+   "window 200 (N′)": {
+    "MRR": 36.4,
+    "p_vs_S*": 0.009
+   },
+   "window 200 (N′+char3-5)": {
+    "MRR": 34.9,
+    "p_vs_S*": 0.0001
+   },
+   "BM25F (N′), w_file=0.05": {
+    "MRR": 42.1,
+    "p_vs_S*": 0.4788,
+    "p_vs_hier_same_tok": 0.2505
+   },
+   "BM25F (N′+char3-5), w_file=0.1": {
+    "MRR": 43.4,
+    "p_vs_S*": 0.198,
+    "p_vs_hier_same_tok": 0.198
+   },
+   "S* (reference)": {
+    "MRR": 44.2
+   }
+  },
+  "QH|L95": {
+   "window 100 (N′)": {
+    "MRR": 37.9,
+    "p_vs_S*": 0.0001
+   },
+   "window 100 (N′+char3-5)": {
+    "MRR": 42.5,
+    "p_vs_S*": 0.0001
+   },
+   "window 200 (N′)": {
+    "MRR": 33.8,
+    "p_vs_S*": 0.0001
+   },
+   "window 200 (N′+char3-5)": {
+    "MRR": 44.2,
+    "p_vs_S*": 0.0001
+   },
+   "BM25F (N′), w_file=0.1": {
+    "MRR": 52.4,
+    "p_vs_S*": 0.002,
+    "p_vs_hier_same_tok": 0.0142
+   },
+   "BM25F (N′+char3-5), w_file=0.3": {
+    "MRR": 57.3,
+    "p_vs_S*": 0.479,
+    "p_vs_hier_same_tok": 0.479
+   },
+   "S* (reference)": {
+    "MRR": 56.7
+   }
+  },
+  "QH|mixed": {
+   "window 100 (N′)": {
+    "MRR": 37.3,
+    "p_vs_S*": 0.0001
+   },
+   "window 100 (N′+char3-5)": {
+    "MRR": 41.8,
+    "p_vs_S*": 0.0001
+   },
+   "window 200 (N′)": {
+    "MRR": 33.2,
+    "p_vs_S*": 0.0001
+   },
+   "window 200 (N′+char3-5)": {
+    "MRR": 42.9,
+    "p_vs_S*": 0.0001
+   },
+   "BM25F (N′), w_file=0.1": {
+    "MRR": 50.8,
+    "p_vs_S*": 0.0019,
+    "p_vs_hier_same_tok": 0.0099
+   },
+   "BM25F (N′+char3-5), w_file=0.2": {
+    "MRR": 56.6,
+    "p_vs_S*": 0.1623,
+    "p_vs_hier_same_tok": 0.1623
+   },
+   "S* (reference)": {
+    "MRR": 55.5
+   }
+  }
+ },
+ "E_latency_S*_QH_mixed": {
+  "queries": 838,
+  "repetitions": 5,
+  "ms_mean": 2.95,
+  "ms_sd": 0.6,
+  "ms_p50": 2.78,
+  "ms_p95": 4.15,
+  "ms_p99": 4.56,
+  "index_nnz_section": 1262808,
+  "index_nnz_file": 640979,
+  "index_MB_float32_csc": 14.9,
+  "hardware": "Intel Xeon @ 2.10GHz, 2 vCPU, 1 thread per core, 7 GB RAM (cloud VM)",
+  "software": "Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1",
+  "note": "single process, warm-up 50 queries, includes tokenization, both BM25 indexes, min–max fusion and full sort of 1208 sections"
+ }
+}
