@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oʻquv materiallarini qidirish — soʻrovnoma</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#fff; --acc:#1f5fbf; --ok:#1e7a44; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.55rem; line-height:1.25; margin: 8px 0 6px; }
+  h2 { font-size: 1.15rem; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; margin: 0 0 16px; }
+  label { display:block; font-weight:600; margin: 12px 0 6px; }
+  .hint { font-weight:400; color:var(--muted); font-size:.92rem; }
+  input[type=text], select { width:100%; padding:10px 12px; font-size:1rem; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  input[type=text]:focus, select:focus { outline:2px solid var(--acc); outline-offset:1px; border-color:var(--acc); }
+  .roles { display:flex; gap:10px; flex-wrap:wrap; }
+  .roles label { font-weight:500; margin:0; display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; background:#fff; }
+  .q { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+  .q span { width:22px; color:var(--muted); text-align:right; flex:none; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .good { color:var(--ok); font-weight:600; white-space:nowrap; }
+  .badx { color:var(--bad); font-weight:600; white-space:nowrap; }
+  code { background:#eef1f6; padding:1px 5px; border-radius:4px; }
+  .consent { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+  .consent input { margin-top:5px; }
+  button { font-size:1rem; padding:12px 20px; border-radius:8px; border:0; background:var(--acc); color:#fff; cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.55; cursor:default; }
+  button.secondary { background:#fff; color:var(--acc); border:1px solid var(--acc); }
+  .msg { margin-top:12px; padding:10px 12px; border-radius:8px; display:none; }
+  .msg.ok { display:block; background:#e8f5ec; color:var(--ok); }
+  .msg.err { display:block; background:#fdecea; color:var(--bad); }
+  ul { margin: 6px 0 0 18px; padding:0; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Oʻquv materiallarini qidirish: soʻrovnoma</h1>
+  <p class="lead">Buxoro davlat universiteti. Soʻrovnoma Moodle’dagi maʼruza va qoʻllanmalardan kerakli boʻlimni topadigan qidiruv tizimini sinash uchun oʻtkaziladi. 3–5 daqiqa vaqt oladi.</p>
+
+  <section class="card">
+    <h2>Nima qilish kerak</h2>
+    <p style="margin:0">Tasavvur qiling: shu fan boʻyicha darsga yoki imtihonga tayyorlanyapsiz va Moodle’dagi materiallardan biror mavzuni qidiryapsiz. Qidiruv oynasiga nima yozgan boʻlardingiz? Shunday <b>3–5 ta soʻrov</b> yozing.</p>
+    <ul>
+      <li>Odatdagidek yozing: qaysi yozuvda (lotin yoki kirill) yozsangiz, shunda. Imlo va apostrofni tuzatish shart emas.</li>
+      <li>Har bir soʻrov alohida mavzu haqida boʻlsin.</li>
+      <li>Kalit soʻzlar ham, toʻliq savol ham boʻlaveradi.</li>
+      <li>Ism-sharifingiz soʻralmaydi.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Namunalar</h2>
+    <table>
+      <tr><th>Soʻrov</th><th></th><th>Nega</th></tr>
+      <tr><td>pythonda roʻyxatni saralash</td><td class="good">yaxshi</td><td>qisqa, real qidiruvga oʻxshaydi</td></tr>
+      <tr><td>Roʻyxat elementlarini kamayish tartibida qanday saralash mumkin?</td><td class="good">yaxshi</td><td>aniq nima kerakligi koʻrinadi</td></tr>
+      <tr><td>массивни саралаш алгоритмлари</td><td class="good">yaxshi</td><td>kirill yozuvida ham boʻlaveradi</td></tr>
+      <tr><td>o'zgaruvchi nima</td><td class="good">yaxshi</td><td>oddiy <code>'</code> bilan yozilgan — shundayligicha qoldiring</td></tr>
+      <tr><td>Python</td><td class="badx">yomon</td><td>juda umumiy, hamma materialga mos keladi</td></tr>
+      <tr><td>3-maʼruzaning 2-sahifasi</td><td class="badx">yomon</td><td>mavzu emas, joylashuv soʻralgan</td></tr>
+    </table>
+  </section>
+
+  <form id="f" class="card" autocomplete="off" novalidate>
+    <h2>Soʻrovlaringiz</h2>
+
+    <label>Siz kimsiz?</label>
+    <div class="roles">
+      <label><input type="radio" name="rol" value="talaba" required> Talaba</label>
+      <label><input type="radio" name="rol" value="oʻqituvchi"> Oʻqituvchi</label>
+    </div>
+
+    <label for="fan">Fan <span class="hint">— qaysi fan boʻyicha qidiryapsiz</span></label>
+    <div id="fanBox"></div>
+
+    <label for="kurs">Kurs <span class="hint">— talaba boʻlsangiz</span></label>
+    <select id="kurs" name="kurs">
+      <option value="">—</option>
+      <option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option><option>magistratura</option>
+    </select>
+
+    <label>Soʻrovlar <span class="hint">— kamida 3 ta</span></label>
+    <div id="qs"></div>
+
+    <label class="consent"><input type="checkbox" id="rozi"> <span>Soʻrovlarim ismimsiz, faqat ilmiy tadqiqot uchun ishlatilishiga roziman.</span></label>
+
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap">
+      <button type="submit" id="send">Yuborish</button>
+      <button type="button" class="secondary" id="again" style="display:none">Yana yozish</button>
+    </div>
+    <div id="msg" class="msg"></div>
+  </form>
+
+</main>
+
+<script>
+/* ===== SOZLAMALAR (faqat shu qismni oʻzgartiring) ===== */
+const CONFIG = {
+  // Google Apps Script veb-ilovasi manzili (README dagi 2-qadam). Boʻsh qolsa, javoblar faqat shu brauzerda saqlanadi.
+  ENDPOINT: "",
+  // Fanlar roʻyxati. Boʻsh qolsa, fan nomi qoʻlda yoziladi.
+  FANLAR: []
+};
+/* ======================================================= */
+
+const N = 5;
+const qs = document.getElementById('qs');
+for (let i = 1; i <= N; i++) {
+  qs.insertAdjacentHTML('beforeend',
+    `<div class="q"><span>${i}.</span><input type="text" name="q${i}" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300"></div>`);
+}
+const fanBox = document.getElementById('fanBox');
+if (CONFIG.FANLAR.length) {
+  fanBox.innerHTML = '<select id="fan" name="fan"><option value="">— tanlang —</option>' +
+    CONFIG.FANLAR.map(f => `<option>${f.replace(/</g, '&lt;')}</option>`).join('') + '</select>';
+} else {
+  fanBox.innerHTML = '<input type="text" id="fan" name="fan" maxlength="120" placeholder="Masalan: Dasturlash asoslari">';
+}
+
+// Yozuvni aniqlash (faqat maʼlumot uchun; soʻrov matni oʻzgartirilmaydi)
+function yozuv(t) {
+  if (/[\u0400-\u04FF]/.test(t)) return /[a-z]/i.test(t) ? 'aralash' : 'kirill';
+  if (/[öğşçÖĞŞÇ]/.test(t)) return 'yangi lotin (2026)';
+  return 'lotin';
+}
+
+const msg = document.getElementById('msg');
+function show(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+const sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 8);
+
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const rol = (f.querySelector('input[name=rol]:checked') || {}).value;
+  const fan = (document.getElementById('fan').value || '').trim();
+  const kurs = document.getElementById('kurs').value;
+  const list = [];
+  for (let i = 1; i <= N; i++) { const v = f['q' + i].value; if (v.trim()) list.push(v); }
+  if (!rol) return show('Talaba yoki oʻqituvchi ekaningizni belgilang.', false);
+  if (!fan) return show('Fan nomini kiriting.', false);
+  if (list.length < 3) return show('Kamida 3 ta soʻrov yozing.', false);
+  if (!document.getElementById('rozi').checked) return show('Rozilik belgisini qoʻying.', false);
+
+  const vaqt = new Date().toISOString();
+  const rows = list.map((t, k) => ({ vaqt, sessiya: sid, rol, fan, kurs, tartib: k + 1, sorov: t, yozuv: yozuv(t) }));
+
+  // Har doim brauzerda ham nusxa qoladi
+  try { const old = JSON.parse(localStorage.getItem('sorovlar') || '[]'); localStorage.setItem('sorovlar', JSON.stringify(old.concat(rows))); } catch (_) {}
+
+  const btn = document.getElementById('send'); btn.disabled = true;
+  if (!CONFIG.ENDPOINT) {
+    show('Rahmat! Javoblar saqlandi (sinov rejimi: server manzili hali kiritilmagan).', true);
+  } else {
+    try {
+      await fetch(CONFIG.ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows }) });
+      show('Rahmat! Soʻrovlaringiz yuborildi.', true);
+    } catch (err) {
+      btn.disabled = false;
+      return show('Yuborib boʻlmadi. Internetni tekshirib, qayta bosing.', false);
+    }
+  }
+  document.getElementById('again').style.display = 'inline-block';
+});
+
+document.getElementById('again').addEventListener('click', () => {
+  for (let i = 1; i <= N; i++) document.getElementById('f')['q' + i].value = '';
+  document.getElementById('send').disabled = false;
+  document.getElementById('again').style.display = 'none';
+  msg.className = 'msg';
+});
+</script>
+</body>
+</html>
