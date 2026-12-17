@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soʻrovnoma natijalari</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#fff; --acc:#1f5fbf; --ok:#1e7a44; --warn:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 880px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.5rem; margin:8px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 18px; font-size:.92rem; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:16px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .tile .v { font-size:1.9rem; font-weight:700; line-height:1.1; font-variant-numeric: tabular-nums; }
+  .tile .k { color:var(--muted); font-size:.9rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+  h2 { font-size:1.05rem; margin:0 0 12px; }
+  .row { display:grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap:10px; align-items:center; margin:6px 0; font-size:.95rem; }
+  .bar { height:12px; background:#eef1f6; border-radius:6px; position:relative; overflow:hidden; }
+  .bar > i { position:absolute; inset:0 auto 0 0; background:var(--acc); border-radius:6px; }
+  .bar > b { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); }
+  .num { text-align:right; font-variant-numeric: tabular-nums; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .banner { background:#fff4e0; color:var(--warn); border:1px solid #f0d4a0; border-radius:8px; padding:10px 12px; margin-bottom:14px; display:none; }
+  .err { background:#fdecea; color:#b3261e; border-radius:8px; padding:10px 12px; display:none; margin-bottom:14px; }
+  .key { display:flex; gap:8px; margin-top:6px; }
+  .key input { flex:1; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font-size:.95rem; }
+  button { padding:8px 14px; border-radius:8px; border:0; background:var(--acc); color:#fff; font-weight:600; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Soʻrovnoma natijalari</h1>
+  <p class="sub" id="upd">Yuklanmoqda…</p>
+  <div class="banner" id="demo">SINOV MAʼLUMOTI — haqiqiy javoblar emas. Sahifa ishlashini koʻrish uchun.</div>
+  <div class="err" id="err"></div>
+
+  <div class="grid">
+    <div class="tile"><div class="v" id="t-jami">—</div><div class="k">soʻrov (maqsad 100, kamida 50)</div></div>
+    <div class="tile"><div class="v" id="t-ish">—</div><div class="k">ishtirokchi</div></div>
+    <div class="tile"><div class="v" id="t-kir">—</div><div class="k">kirill ulushi (maqsad ≥ 15%)</div></div>
+    <div class="tile"><div class="v" id="t-fan">—</div><div class="k">fanda 5 tadan kam soʻrov</div></div>
+  </div>
+
+  <section class="card"><h2>Umumiy reja bajarilishi</h2><div id="goal"></div></section>
+  <section class="card"><h2>Fanlar boʻyicha <span class="sub">(chiziq — kamida 5 ta)</span></h2><div id="fan"></div></section>
+  <section class="card"><h2>Yozuvlar</h2><div id="yozuv"></div></section>
+  <section class="card"><h2>Kim yozgan</h2><div id="kim"></div></section>
+  <section class="card"><h2>Kunlar boʻyicha</h2><div id="kun"></div></section>
+
+  <section class="card">
+    <h2>Soʻrovlar matni</h2>
+    <p class="sub" style="margin:0">Faqat kalit bilan koʻrinadi (Apps Script dagi <code>KALIT</code>).</p>
+    <div class="key"><input id="kalit" type="password" placeholder="Kalit"><button id="ochish">Koʻrsatish</button></div>
+    <div id="list" style="margin-top:12px"></div>
+  </section>
+</main>
+
+<script>
+/* ===== SOZLAMALAR ===== */
+const ENDPOINT = "";   // index.html dagi bilan bir xil manzil
+const MAQSAD = { jami: 100, kamida: 50, kirill: 0.15, fan: 5 };
+/* ====================== */
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+function bars(el, obj, opt = {}) {
+  const items = Object.entries(obj).sort((a, b) => opt.byKey ? a[0].localeCompare(b[0]) : b[1] - a[1]);
+  const max = Math.max(opt.mark || 0, ...items.map(x => x[1]), 1);
+  const tot = items.reduce((s, x) => s + x[1], 0);
+  $(el).innerHTML = items.length ? items.map(([k, v]) => {
+    const cls = opt.mark ? (v >= opt.mark ? 'ok' : 'warn') : '';
+    const right = opt.pct ? `${Math.round(100 * v / tot)}%` : v;
+    return `<div class="row"><div>${esc(k)}</div><div class="bar"><i style="width:${100 * v / max}%"></i>${opt.mark ? `<b style="left:${100 * opt.mark / max}%"></b>` : ''}</div><div class="num ${cls}">${right}</div></div>`;
+  }).join('') : '<p class="sub">Hali maʼlumot yoʻq.</p>';
+}
+
+function render(d, demo) {
+  $('demo').style.display = demo ? 'block' : 'none';
+  $('upd').textContent = 'Yangilangan: ' + new Date(d.yangilangan).toLocaleString('uz-UZ') + ' · sahifani yangilasangiz, soʻnggi holat koʻrinadi';
+  const kir = (d.yozuv['kirill'] || 0) / Math.max(1, d.jami);
+  const kam = Object.values(d.fan).filter(v => v < MAQSAD.fan).length;
+  $('t-jami').textContent = d.jami; $('t-ish').textContent = d.ishtirokchi;
+  $('t-kir').textContent = Math.round(100 * kir) + '%'; $('t-kir').className = 'v ' + (kir >= MAQSAD.kirill ? 'ok' : 'warn');
+  $('t-fan').textContent = kam; $('t-fan').className = 'v ' + (kam ? 'warn' : 'ok');
+  bars('goal', { 'Jami soʻrov': d.jami }, { mark: MAQSAD.jami });
+  bars('fan', d.fan, { mark: MAQSAD.fan });
+  bars('yozuv', d.yozuv, { pct: true });
+  bars('kim', d.kim, { pct: true });
+  bars('kun', d.kun, { byKey: true });
+}
+
+function demoData() {
+  return { jami: 37, ishtirokchi: 9, kim: { talaba: 31, 'oʻqituvchi': 6 }, fan: { 'Fan A': 14, 'Fan B': 11, 'Fan C': 8, 'Fan D': 4 },
+           kurs: {}, yozuv: { lotin: 28, kirill: 7, 'yangi lotin (2026)': 2 }, kun: { '2026-12-18': 20, '2026-12-19': 17 }, yangilangan: new Date().toISOString() };
+}
+
+async function load(kalit) {
+  if (!ENDPOINT) {
+    if (new URLSearchParams(location.search).has('demo')) return render(demoData(), true);
+    $('upd').textContent = '';
+    $('err').style.display = 'block';
+    $('err').textContent = 'Server manzili hali kiritilmagan (ENDPOINT). Sinov koʻrinishi: sahifa manziliga ?demo qoʻshing.';
+    return;
+  }
+  try {
+    const r = await fetch(ENDPOINT + (kalit ? '?kalit=' + encodeURIComponent(kalit) : ''));
+    const d = await r.json(); render(d, false);
+    if (kalit) {
+      $('list').innerHTML = d.sorovlar ? `<table><tr><th>Vaqt</th><th>Kim</th><th>Fan</th><th>Yozuv</th><th>Soʻrov</th></tr>` +
+        d.sorovlar.map(s => `<tr><td>${esc(String(s.vaqt).slice(0, 16).replace('T', ' '))}</td><td>${esc(s.kim)}</td><td>${esc(s.fan)}</td><td>${esc(s.yozuv)}</td><td>${esc(s.sorov)}</td></tr>`).join('') + '</table>'
+        : '<p class="warn">Kalit notoʻgʻri.</p>';
+    }
+  } catch (e) {
+    $('err').style.display = 'block'; $('err').textContent = 'Maʼlumotni olib boʻlmadi: ' + e.message;
+  }
+}
+$('ochish').addEventListener('click', () => load($('kalit').value));
+load();
+</script>
+</body>
+</html>
