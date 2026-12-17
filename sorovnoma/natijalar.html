@@ -41,7 +41,7 @@
   <div class="err" id="err"></div>
 
   <div class="grid">
-    <div class="tile"><div class="v" id="t-jami">—</div><div class="k">soʻrov (maqsad 100, kamida 50)</div></div>
+    <div class="tile"><div class="v" id="t-jami">—</div><div class="k" id="k-jami">soʻrov</div></div>
     <div class="tile"><div class="v" id="t-ish">—</div><div class="k">ishtirokchi</div></div>
     <div class="tile"><div class="v" id="t-kir">—</div><div class="k">kirill ulushi (maqsad ≥ 15%)</div></div>
     <div class="tile"><div class="v" id="t-fan">—</div><div class="k">fanda 5 tadan kam soʻrov</div></div>
@@ -61,11 +61,12 @@
   </section>
 </main>
 
+<script src="sozlamalar.js"></script>
 <script>
-/* ===== SOZLAMALAR ===== */
-const ENDPOINT = "";   // index.html dagi bilan bir xil manzil
-const MAQSAD = { jami: 100, kamida: 50, kirill: 0.15, fan: 5 };
-/* ====================== */
+const S = window.SOZLAMALAR || {};
+const ENDPOINT = S.MANZIL || "";
+const M0 = S.MAQSAD || {};
+const MAQSAD = { jami: M0.jami || 100, kamida: M0.kamida || 50, kirill: M0.kirill || 0.15, fan: M0.har_fan || 5 };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -85,7 +86,9 @@ function render(d, demo) {
   $('demo').style.display = demo ? 'block' : 'none';
   $('upd').textContent = 'Yangilangan: ' + new Date(d.yangilangan).toLocaleString('uz-UZ') + ' · sahifani yangilasangiz, soʻnggi holat koʻrinadi';
   const kir = (d.yozuv['kirill'] || 0) / Math.max(1, d.jami);
+  (S.FANLAR || []).forEach(f => { if (!(f.nom in d.fan)) d.fan[f.nom] = 0; });
   const kam = Object.values(d.fan).filter(v => v < MAQSAD.fan).length;
+  $('k-jami').textContent = `soʻrov (maqsad ${MAQSAD.jami}, kamida ${MAQSAD.kamida})`;
   $('t-jami').textContent = d.jami; $('t-ish').textContent = d.ishtirokchi;
   $('t-kir').textContent = Math.round(100 * kir) + '%'; $('t-kir').className = 'v ' + (kir >= MAQSAD.kirill ? 'ok' : 'warn');
   $('t-fan').textContent = kam; $('t-fan').className = 'v ' + (kam ? 'warn' : 'ok');
@@ -106,7 +109,7 @@ async function load(kalit) {
     if (new URLSearchParams(location.search).has('demo')) return render(demoData(), true);
     $('upd').textContent = '';
     $('err').style.display = 'block';
-    $('err').textContent = 'Server manzili hali kiritilmagan (ENDPOINT). Sinov koʻrinishi: sahifa manziliga ?demo qoʻshing.';
+    $('err').textContent = 'Server manzili hali kiritilmagan (sozlamalar.js → MANZIL). Sinov koʻrinishi: sahifa manziliga ?demo qoʻshing.';
     return;
   }
   try {

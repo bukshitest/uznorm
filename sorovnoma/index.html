@@ -3,179 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oʻquv materiallarini qidirish — soʻrovnoma</title>
+<title>Soʻrovnoma: oʻquv materiallarini qidirish</title>
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#fff; --acc:#1f5fbf; --ok:#1e7a44; --bad:#b3261e; }
-  * { box-sizing: border-box; }
+  :root {
+    --ink:#18202f; --muted:#5d6678; --line:#dfe3ea; --bg:#f3f5f8; --card:#fff;
+    --acc:#1f5fbf; --acc-soft:#e8f0fc; --ok:#1e7a44; --ok-soft:#e6f4ec; --bad:#b3261e; --bad-soft:#fcebea; --warn:#9a5b00;
+  }
+  * { box-sizing:border-box; }
   body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 1.55rem; line-height:1.25; margin: 8px 0 6px; }
-  h2 { font-size: 1.15rem; margin: 0 0 10px; }
-  .lead { color: var(--muted); margin: 0 0 20px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; margin: 0 0 16px; }
-  label { display:block; font-weight:600; margin: 12px 0 6px; }
-  .hint { font-weight:400; color:var(--muted); font-size:.92rem; }
-  input[type=text], select { width:100%; padding:10px 12px; font-size:1rem; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  header { background:linear-gradient(135deg,#17408a,#1f5fbf); color:#fff; padding:28px 16px 64px; }
+  header .in { max-width:720px; margin:0 auto; }
+  header .org { opacity:.85; font-size:.9rem; letter-spacing:.02em; }
+  header h1 { margin:6px 0 8px; font-size:1.65rem; line-height:1.25; }
+  header p { margin:0; opacity:.92; max-width:600px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .chip { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:4px 12px; font-size:.88rem; }
+  main { max-width:720px; margin:-44px auto 0; padding:0 16px 56px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:14px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .test { background:#fff6e5; border:1px solid #f1d39b; color:var(--warn); border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:.93rem; display:none; }
+  h2 { font-size:1.1rem; margin:0 0 4px; display:flex; align-items:center; gap:10px; }
+  .n { width:28px; height:28px; border-radius:50%; background:var(--acc); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:.9rem; flex:none; }
+  .sub { color:var(--muted); margin:0 0 14px; font-size:.94rem; }
+  .task { background:var(--acc-soft); border-radius:10px; padding:14px 16px; font-size:1.02rem; }
+  .task b { color:#17408a; }
+  .ex { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .ex > div { border-radius:10px; padding:12px 14px; }
+  .ex .g { background:var(--ok-soft); } .ex .b { background:var(--bad-soft); }
+  .ex h3 { margin:0 0 8px; font-size:.92rem; }
+  .ex .g h3 { color:var(--ok); } .ex .b h3 { color:var(--bad); }
+  .ex ul { margin:0; padding:0; list-style:none; }
+  .ex li { margin:0 0 8px; font-size:.93rem; }
+  .ex li q { font-weight:600; quotes:"«" "»"; }
+  .ex li small { display:block; color:var(--muted); }
+  .roles { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt { position:relative; }
+  .opt input { position:absolute; opacity:0; }
+  .opt span { display:block; text-align:center; border:2px solid var(--line); border-radius:12px; padding:14px 8px; font-weight:600; cursor:pointer; background:#fff; }
+  .opt input:checked + span { border-color:var(--acc); background:var(--acc-soft); color:#17408a; }
+  .opt input:focus-visible + span { outline:2px solid var(--acc); outline-offset:2px; }
+  label.f { display:block; font-weight:600; margin:14px 0 6px; }
+  input[type=text], select { width:100%; padding:12px 14px; font-size:1rem; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
   input[type=text]:focus, select:focus { outline:2px solid var(--acc); outline-offset:1px; border-color:var(--acc); }
-  .roles { display:flex; gap:10px; flex-wrap:wrap; }
-  .roles label { font-weight:500; margin:0; display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; background:#fff; }
-  .q { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
-  .q span { width:22px; color:var(--muted); text-align:right; flex:none; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; }
-  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; }
-  .good { color:var(--ok); font-weight:600; white-space:nowrap; }
-  .badx { color:var(--bad); font-weight:600; white-space:nowrap; }
-  code { background:#eef1f6; padding:1px 5px; border-radius:4px; }
-  .consent { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
-  .consent input { margin-top:5px; }
-  button { font-size:1rem; padding:12px 20px; border-radius:8px; border:0; background:var(--acc); color:#fff; cursor:pointer; font-weight:600; }
+  .topics { display:none; margin-top:10px; background:#f7f9fc; border:1px dashed #c9d3e3; border-radius:10px; padding:10px 12px; }
+  .topics b { font-size:.88rem; color:var(--muted); font-weight:600; }
+  .topics div { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .topics span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:.88rem; }
+  .q { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .q .i { width:24px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; flex:none; }
+  .q input { flex:1; }
+  .q .tag { flex:none; min-width:66px; text-align:center; font-size:.78rem; border-radius:999px; padding:3px 8px; background:#eef1f6; color:var(--muted); visibility:hidden; }
+  .q .tag.on { visibility:visible; }
+  .q .tag.kir { background:#efe9fb; color:#5b3aa8; }
+  .q .tag.dup { background:var(--bad-soft); color:var(--bad); }
+  .meter { display:flex; align-items:center; gap:10px; margin:4px 0 2px; font-size:.9rem; color:var(--muted); }
+  .meter .bar { flex:1; height:8px; background:#eef1f6; border-radius:4px; overflow:hidden; }
+  .meter .bar i { display:block; height:100%; width:0; background:var(--acc); transition:width .2s; }
+  .meter.ok .bar i { background:var(--ok); }
+  .consent { display:flex; gap:12px; align-items:flex-start; margin-top:4px; cursor:pointer; }
+  .consent input { width:20px; height:20px; margin-top:2px; flex:none; }
+  .actions { margin-top:18px; }
+  button { width:100%; font-size:1.05rem; padding:14px 20px; border-radius:12px; border:0; background:var(--acc); color:#fff; cursor:pointer; font-weight:700; }
   button:disabled { opacity:.55; cursor:default; }
-  button.secondary { background:#fff; color:var(--acc); border:1px solid var(--acc); }
-  .msg { margin-top:12px; padding:10px 12px; border-radius:8px; display:none; }
-  .msg.ok { display:block; background:#e8f5ec; color:var(--ok); }
-  .msg.err { display:block; background:#fdecea; color:var(--bad); }
-  ul { margin: 6px 0 0 18px; padding:0; }
-  footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+  button.sec { background:#fff; color:var(--acc); border:2px solid var(--acc); margin-top:10px; }
+  .msg { margin-top:12px; padding:10px 14px; border-radius:10px; display:none; background:var(--bad-soft); color:var(--bad); }
+  .done { display:none; text-align:center; padding:36px 20px; }
+  .done .ic { width:68px; height:68px; border-radius:50%; background:var(--ok-soft); color:var(--ok); font-size:38px; line-height:68px; margin:0 auto 12px; }
+  .done h2 { justify-content:center; font-size:1.35rem; }
+  @media (max-width:520px) { .ex { grid-template-columns:1fr; } header h1 { font-size:1.4rem; } }
 </style>
 </head>
 <body>
+<header>
+  <div class="in">
+    <div class="org">Buxoro davlat universiteti · ilmiy tadqiqot</div>
+    <h1>Oʻquv materiallaridan nimani qidirasiz?</h1>
+    <p>Moodle’dagi maʼruza va qoʻllanmalardan kerakli boʻlimni topadigan qidiruv tizimini sinayapmiz. Sizning soʻrovlaringiz tizimni haqiqiy savollarda tekshirishga yordam beradi.</p>
+    <div class="chips"><span class="chip">3–5 daqiqa</span><span class="chip">3–5 ta soʻrov</span><span class="chip">ism-sharif soʻralmaydi</span></div>
+  </div>
+</header>
+
 <main>
-  <h1>Oʻquv materiallarini qidirish: soʻrovnoma</h1>
-  <p class="lead">Buxoro davlat universiteti. Soʻrovnoma Moodle’dagi maʼruza va qoʻllanmalardan kerakli boʻlimni topadigan qidiruv tizimini sinash uchun oʻtkaziladi. 3–5 daqiqa vaqt oladi.</p>
+  <div class="test" id="test">Sinov rejimi: server manzili hali kiritilmagan, javoblar yuborilmaydi.</div>
 
   <section class="card">
-    <h2>Nima qilish kerak</h2>
-    <p style="margin:0">Tasavvur qiling: shu fan boʻyicha darsga yoki imtihonga tayyorlanyapsiz va Moodle’dagi materiallardan biror mavzuni qidiryapsiz. Qidiruv oynasiga nima yozgan boʻlardingiz? Shunday <b>3–5 ta soʻrov</b> yozing.</p>
-    <ul>
-      <li>Odatdagidek yozing: qaysi yozuvda (lotin yoki kirill) yozsangiz, shunda. Imlo va apostrofni tuzatish shart emas.</li>
-      <li>Har bir soʻrov alohida mavzu haqida boʻlsin.</li>
-      <li>Kalit soʻzlar ham, toʻliq savol ham boʻlaveradi.</li>
-      <li>Ism-sharifingiz soʻralmaydi.</li>
-    </ul>
+    <h2>Topshiriq</h2>
+    <div class="task">Tasavvur qiling: <b>darsga yoki imtihonga tayyorlanyapsiz</b> va Moodle’dagi materiallardan biror mavzuni qidiryapsiz. Qidiruv oynasiga <b>nima yozgan boʻlardingiz?</b></div>
+    <div class="ex">
+      <div class="g"><h3>✓ Shunday yozing</h3><ul>
+        <li><q>roʻyxatni saralash</q><small>qisqa kalit soʻzlar</small></li>
+        <li><q>Sikl bilan massiv yigʻindisini qanday topish mumkin?</q><small>toʻliq savol</small></li>
+        <li><q>функция параметрлари</q><small>kirillda ham boʻladi</small></li>
+        <li><q>o'zgaruvchi turlari</q><small>apostrofni tuzatmang — qanday yozsangiz, shunday</small></li>
+      </ul></div>
+      <div class="b"><h3>✗ Bunday yozmang</h3><ul>
+        <li><q>Python</q><small>juda umumiy, hamma materialga mos keladi</small></li>
+        <li><q>3-maʼruza</q><small>mavzu emas, joylashuv</small></li>
+        <li><q>salom</q><small>qidiruv soʻrovi emas</small></li>
+        <li>Darslikdan koʻchirilgan uzun gap<small>oʻzingiz yozgandek boʻlsin</small></li>
+      </ul></div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Namunalar</h2>
-    <table>
-      <tr><th>Soʻrov</th><th></th><th>Nega</th></tr>
-      <tr><td>pythonda roʻyxatni saralash</td><td class="good">yaxshi</td><td>qisqa, real qidiruvga oʻxshaydi</td></tr>
-      <tr><td>Roʻyxat elementlarini kamayish tartibida qanday saralash mumkin?</td><td class="good">yaxshi</td><td>aniq nima kerakligi koʻrinadi</td></tr>
-      <tr><td>массивни саралаш алгоритмлари</td><td class="good">yaxshi</td><td>kirill yozuvida ham boʻlaveradi</td></tr>
-      <tr><td>o'zgaruvchi nima</td><td class="good">yaxshi</td><td>oddiy <code>'</code> bilan yozilgan — shundayligicha qoldiring</td></tr>
-      <tr><td>Python</td><td class="badx">yomon</td><td>juda umumiy, hamma materialga mos keladi</td></tr>
-      <tr><td>3-maʼruzaning 2-sahifasi</td><td class="badx">yomon</td><td>mavzu emas, joylashuv soʻralgan</td></tr>
-    </table>
-  </section>
+  <form id="f" autocomplete="off" novalidate>
+    <section class="card">
+      <h2><span class="n">1</span>Siz kimsiz?</h2>
+      <p class="sub">Bittasini tanlang.</p>
+      <div class="roles">
+        <label class="opt"><input type="radio" name="rol" value="talaba"><span>Talaba</span></label>
+        <label class="opt"><input type="radio" name="rol" value="oʻqituvchi"><span>Oʻqituvchi</span></label>
+      </div>
+      <div id="kursBox">
+        <label class="f" for="kurs">Kurs</label>
+        <select id="kurs"><option value="">— tanlang —</option><option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option><option>magistratura</option></select>
+      </div>
+    </section>
 
-  <form id="f" class="card" autocomplete="off" novalidate>
-    <h2>Soʻrovlaringiz</h2>
+    <section class="card">
+      <h2><span class="n">2</span>Qaysi fan boʻyicha?</h2>
+      <p class="sub">Shu fan materiallaridan qidirayotganingizni tasavvur qiling.</p>
+      <div id="fanBox"></div>
+      <div class="topics" id="topics"><b>Fan mavzulari — shulardan istaganingiz haqida yozing:</b><div id="tlist"></div></div>
+    </section>
 
-    <label>Siz kimsiz?</label>
-    <div class="roles">
-      <label><input type="radio" name="rol" value="talaba" required> Talaba</label>
-      <label><input type="radio" name="rol" value="oʻqituvchi"> Oʻqituvchi</label>
-    </div>
+    <section class="card">
+      <h2><span class="n">3</span>Soʻrovlaringiz</h2>
+      <p class="sub">Har biri boshqa mavzu haqida. Kamida 3 ta, koʻpi bilan 5 ta.</p>
+      <div id="qs"></div>
+      <div class="meter" id="meter"><span id="mtext">0 / 3</span><div class="bar"><i id="mbar"></i></div></div>
+    </section>
 
-    <label for="fan">Fan <span class="hint">— qaysi fan boʻyicha qidiryapsiz</span></label>
-    <div id="fanBox"></div>
-
-    <label for="kurs">Kurs <span class="hint">— talaba boʻlsangiz</span></label>
-    <select id="kurs" name="kurs">
-      <option value="">—</option>
-      <option>1-kurs</option><option>2-kurs</option><option>3-kurs</option><option>4-kurs</option><option>magistratura</option>
-    </select>
-
-    <label>Soʻrovlar <span class="hint">— kamida 3 ta</span></label>
-    <div id="qs"></div>
-
-    <label class="consent"><input type="checkbox" id="rozi"> <span>Soʻrovlarim ismimsiz, faqat ilmiy tadqiqot uchun ishlatilishiga roziman.</span></label>
-
-    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap">
-      <button type="submit" id="send">Yuborish</button>
-      <button type="button" class="secondary" id="again" style="display:none">Yana yozish</button>
-    </div>
-    <div id="msg" class="msg"></div>
+    <section class="card">
+      <label class="consent"><input type="checkbox" id="rozi"><span>Soʻrovlarim ism-sharifsiz, faqat ilmiy tadqiqot uchun ishlatilishiga roziman.</span></label>
+      <div class="actions"><button type="submit" id="send">Yuborish</button></div>
+      <div class="msg" id="msg"></div>
+    </section>
   </form>
 
+  <section class="card done" id="done">
+    <div class="ic">✓</div>
+    <h2>Rahmat!</h2>
+    <p class="sub" id="dtext">Soʻrovlaringiz yuborildi.</p>
+    <button class="sec" id="again" type="button">Boshqa fan boʻyicha ham yozish</button>
+  </section>
 </main>
 
+<script src="sozlamalar.js"></script>
 <script>
-/* ===== SOZLAMALAR (faqat shu qismni oʻzgartiring) ===== */
-const CONFIG = {
-  // Google Apps Script veb-ilovasi manzili (README dagi 2-qadam). Boʻsh qolsa, javoblar faqat shu brauzerda saqlanadi.
-  ENDPOINT: "",
-  // Fanlar roʻyxati. Boʻsh qolsa, fan nomi qoʻlda yoziladi.
-  FANLAR: []
-};
-/* ======================================================= */
+const S = window.SOZLAMALAR || { MANZIL: "", FANLAR: [] };
+const N = 5, MIN = 3;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+if (!S.MANZIL) $('test').style.display = 'block';
 
-const N = 5;
-const qs = document.getElementById('qs');
-for (let i = 1; i <= N; i++) {
-  qs.insertAdjacentHTML('beforeend',
-    `<div class="q"><span>${i}.</span><input type="text" name="q${i}" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300"></div>`);
-}
-const fanBox = document.getElementById('fanBox');
-if (CONFIG.FANLAR.length) {
-  fanBox.innerHTML = '<select id="fan" name="fan"><option value="">— tanlang —</option>' +
-    CONFIG.FANLAR.map(f => `<option>${f.replace(/</g, '&lt;')}</option>`).join('') + '</select>';
+// Fan tanlash
+if (S.FANLAR && S.FANLAR.length) {
+  $('fanBox').innerHTML = '<select id="fan"><option value="">— tanlang —</option>' + S.FANLAR.map((f, i) => `<option value="${i}">${esc(f.nom)}</option>`).join('') + '</select>';
+  $('fan').addEventListener('change', e => {
+    const f = S.FANLAR[e.target.value];
+    if (f && f.mavzular && f.mavzular.length) { $('tlist').innerHTML = f.mavzular.map(m => `<span>${esc(m)}</span>`).join(''); $('topics').style.display = 'block'; }
+    else $('topics').style.display = 'none';
+  });
 } else {
-  fanBox.innerHTML = '<input type="text" id="fan" name="fan" maxlength="120" placeholder="Masalan: Dasturlash asoslari">';
+  $('fanBox').innerHTML = '<input type="text" id="fan" maxlength="120" placeholder="Fan nomini yozing">';
 }
+const fanName = () => { const el = $('fan'); return el.tagName === 'SELECT' ? (S.FANLAR[el.value] || {}).nom || '' : el.value.trim(); };
 
-// Yozuvni aniqlash (faqat maʼlumot uchun; soʻrov matni oʻzgartirilmaydi)
+// Kurs faqat talaba uchun
+document.querySelectorAll('input[name=rol]').forEach(r => r.addEventListener('change', () => {
+  $('kursBox').style.display = document.querySelector('input[name=rol]:checked').value === 'talaba' ? 'block' : 'none';
+}));
+
+// Yozuvni aniqlash (faqat maʼlumot uchun; matn oʻzgartirilmaydi)
 function yozuv(t) {
   if (/[\u0400-\u04FF]/.test(t)) return /[a-z]/i.test(t) ? 'aralash' : 'kirill';
   if (/[öğşçÖĞŞÇ]/.test(t)) return 'yangi lotin (2026)';
   return 'lotin';
 }
+const norm = (t) => t.toLowerCase().replace(/[\s'ʻʼ‘’`]+/g, ' ').trim();
 
-const msg = document.getElementById('msg');
-function show(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+for (let i = 1; i <= N; i++) {
+  $('qs').insertAdjacentHTML('beforeend', `<div class="q"><span class="i">${i}.</span><input type="text" id="q${i}" maxlength="300" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${i <= MIN ? 'majburiy' : 'ixtiyoriy'}"><span class="tag" id="t${i}"></span></div>`);
+}
+function update() {
+  const seen = {}; let n = 0;
+  for (let i = 1; i <= N; i++) {
+    const v = $('q' + i).value, tag = $('t' + i);
+    if (!v.trim()) { tag.className = 'tag'; continue; }
+    const k = norm(v);
+    if (seen[k]) { tag.className = 'tag on dup'; tag.textContent = 'takror'; continue; }
+    seen[k] = 1; n++;
+    const y = yozuv(v); tag.className = 'tag on' + (y === 'kirill' ? ' kir' : ''); tag.textContent = y === 'yangi lotin (2026)' ? 'yangi lotin' : y;
+  }
+  $('mtext').textContent = `${n} / ${MIN}` + (n > MIN ? ` (+${n - MIN})` : '');
+  $('mbar').style.width = Math.min(100, 100 * n / MIN) + '%';
+  $('meter').className = 'meter' + (n >= MIN ? ' ok' : '');
+  return n;
+}
+document.addEventListener('input', e => { if (e.target.id && e.target.id[0] === 'q') update(); });
 
-const sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 8);
+function err(t) { $('msg').textContent = t; $('msg').style.display = 'block'; }
+const sid = Math.random().toString(36).slice(2, 10);
 
-document.getElementById('f').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const f = e.target;
-  const rol = (f.querySelector('input[name=rol]:checked') || {}).value;
-  const fan = (document.getElementById('fan').value || '').trim();
-  const kurs = document.getElementById('kurs').value;
-  const list = [];
-  for (let i = 1; i <= N; i++) { const v = f['q' + i].value; if (v.trim()) list.push(v); }
-  if (!rol) return show('Talaba yoki oʻqituvchi ekaningizni belgilang.', false);
-  if (!fan) return show('Fan nomini kiriting.', false);
-  if (list.length < 3) return show('Kamida 3 ta soʻrov yozing.', false);
-  if (!document.getElementById('rozi').checked) return show('Rozilik belgisini qoʻying.', false);
-
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('msg').style.display = 'none';
+  const rolEl = document.querySelector('input[name=rol]:checked');
+  if (!rolEl) return err('1-qadam: talaba yoki oʻqituvchi ekaningizni tanlang.');
+  const fan = fanName(); if (!fan) return err('2-qadam: fanni tanlang.');
+  const seen = {}, list = [];
+  for (let i = 1; i <= N; i++) { const v = $('q' + i).value; const k = norm(v); if (v.trim() && !seen[k]) { seen[k] = 1; list.push(v); } }
+  if (list.length < MIN) return err(`3-qadam: kamida ${MIN} ta har xil soʻrov yozing.`);
+  if (!$('rozi').checked) return err('Rozilik belgisini qoʻying.');
+  const rol = rolEl.value, kurs = rol === 'talaba' ? $('kurs').value : '';
   const vaqt = new Date().toISOString();
   const rows = list.map((t, k) => ({ vaqt, sessiya: sid, rol, fan, kurs, tartib: k + 1, sorov: t, yozuv: yozuv(t) }));
-
-  // Har doim brauzerda ham nusxa qoladi
-  try { const old = JSON.parse(localStorage.getItem('sorovlar') || '[]'); localStorage.setItem('sorovlar', JSON.stringify(old.concat(rows))); } catch (_) {}
-
-  const btn = document.getElementById('send'); btn.disabled = true;
-  if (!CONFIG.ENDPOINT) {
-    show('Rahmat! Javoblar saqlandi (sinov rejimi: server manzili hali kiritilmagan).', true);
-  } else {
-    try {
-      await fetch(CONFIG.ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows }) });
-      show('Rahmat! Soʻrovlaringiz yuborildi.', true);
-    } catch (err) {
-      btn.disabled = false;
-      return show('Yuborib boʻlmadi. Internetni tekshirib, qayta bosing.', false);
-    }
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Yuborilmoqda…';
+  try {
+    if (S.MANZIL) await fetch(S.MANZIL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows }) });
+  } catch (_) {
+    btn.disabled = false; btn.textContent = 'Yuborish';
+    return err('Yuborib boʻlmadi. Internetni tekshirib, qayta bosing.');
   }
-  document.getElementById('again').style.display = 'inline-block';
+  $('dtext').textContent = S.MANZIL ? `${list.length} ta soʻrovingiz yuborildi.` : `Sinov rejimi: ${list.length} ta soʻrov qabul qilindi, lekin hech qayerga yuborilmadi.`;
+  $('f').style.display = 'none'; $('done').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-document.getElementById('again').addEventListener('click', () => {
-  for (let i = 1; i <= N; i++) document.getElementById('f')['q' + i].value = '';
-  document.getElementById('send').disabled = false;
-  document.getElementById('again').style.display = 'none';
-  msg.className = 'msg';
+$('again').addEventListener('click', () => {
+  for (let i = 1; i <= N; i++) $('q' + i).value = '';
+  const fe = $('fan'); fe.value = ''; $('topics').style.display = 'none';
+  update(); $('send').disabled = false; $('send').textContent = 'Yuborish';
+  $('done').style.display = 'none'; $('f').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+update();
 </script>
 </body>
 </html>
