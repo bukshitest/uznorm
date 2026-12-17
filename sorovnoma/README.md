@@ -16,11 +16,8 @@ Sahifa GitHub Pages’da turadi, javoblar Google Jadvalga yoziladi. Har bir soʻ
 5. Berilgan manzilni (`https://script.google.com/macros/s/.../exec`) nusxalang.
 
 ## 3. Sahifani sozlash
-`index.html` ning pastidagi `CONFIG` qismida:
-```js
-ENDPOINT: "https://script.google.com/macros/s/.../exec",
-FANLAR: ["Dasturlash asoslari", "Maʼlumotlar bazasi"]   // hujjatlari yigʻilgan fanlar
-```
+Faqat `sozlamalar.js` tahrirlanadi: `MANZIL` (2-qadamdagi manzil) va `FANLAR` (fan nomi va mavzulari).
+Batafsil, rasmli yoʻriqnoma: paketdagi `Yoriqnoma.docx`.
 
 ## 4. GitHub Pages yoqish
 Repo → Settings → Pages → Source: `Deploy from a branch`, branch `main`, papka `/ (root)` → Save.
@@ -30,7 +27,7 @@ Shu havolani (yoki QR kodini) guruhlarga yuboring.
 ## 5. Statistikani kuzatish
 `apps_script.gs` dagi `KALIT` qiymatini oʻzingiz oʻylab topgan soʻzga almashtiring va qayta joylashtiring
 (Joylashtirish → Joylashtirishlarni boshqarish → tahrirlash → Yangi versiya).
-`natijalar.html` dagi `ENDPOINT` ga oʻsha manzilni yozing. Sahifa: `https://bukshitest.github.io/uznorm/sorovnoma/natijalar.html`.
+`natijalar.html` manzilni `sozlamalar.js` dan oladi. Sahifa: `https://bukshitest.github.io/uznorm/sorovnoma/natijalar.html`.
 U yerda jami soʻrovlar, ishtirokchilar, kirill ulushi, fanlar boʻyicha son (kamida 5 ta), talaba/oʻqituvchi va kunlar koʻrinadi.
 Soʻrovlar matni faqat kalit kiritilganda chiqadi. Sinov koʻrinishi: manzil oxiriga `?demo` qoʻshing.
 
