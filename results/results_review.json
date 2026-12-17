@@ -659,5 +659,27 @@
   "hardware": "Intel Xeon @ 2.10GHz, 2 vCPU, 1 thread per core, 7 GB RAM (cloud VM)",
   "software": "Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1",
   "note": "single process, warm-up 50 queries, includes tokenization, both BM25 indexes, min–max fusion and full sort of 1208 sections"
+ },
+ "G_neural_split_lexical": {
+  "QT|L95": {
+   "S*": 48.3,
+   "N′": 44.0,
+   "n_test": 102
+  },
+  "QT|mixed": {
+   "S*": 47.4,
+   "N′": 43.6,
+   "n_test": 102
+  },
+  "QH|L95": {
+   "S*": 53.9,
+   "N′": 47.8,
+   "n_test": 435
+  },
+  "QH|mixed": {
+   "S*": 52.1,
+   "N′": 45.5,
+   "n_test": 435
+  }
  }
 }
